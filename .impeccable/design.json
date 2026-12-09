@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T10:06:23+00:00",
+  "title": "Design System: Diogo Pianista",
+  "extensions": {
+    "colorMeta": {
+      "stage-black": {
+        "role": "neutral",
+        "displayName": "Preto de palco",
+        "canonical": "#0f0d0b",
+        "oklch": "oklch(16.1% 0.005 67)",
+        "tonalRamp": [
+          "oklch(15% 0.001 67)",
+          "oklch(26% 0.001 67)",
+          "oklch(38% 0.003 67)",
+          "oklch(49% 0.004 67)",
+          "oklch(61% 0.005 67)",
+          "oklch(72% 0.004 67)",
+          "oklch(84% 0.003 67)",
+          "oklch(95% 0.001 67)"
+        ]
+      },
+      "panel-black": {
+        "role": "neutral",
+        "displayName": "Preto de painel",
+        "canonical": "#14110f",
+        "oklch": "oklch(18.1% 0.006 56)",
+        "tonalRamp": [
+          "oklch(15% 0.001 56)",
+          "oklch(26% 0.002 56)",
+          "oklch(38% 0.003 56)",
+          "oklch(49% 0.005 56)",
+          "oklch(61% 0.006 56)",
+          "oklch(72% 0.005 56)",
+          "oklch(84% 0.003 56)",
+          "oklch(95% 0.001 56)"
+        ]
+      },
+      "raised-black": {
+        "role": "neutral",
+        "displayName": "Preto elevado",
+        "canonical": "#1d1916",
+        "oklch": "oklch(21.7% 0.009 59)",
+        "tonalRamp": [
+          "oklch(15% 0.001 59)",
+          "oklch(26% 0.002 59)",
+          "oklch(38% 0.004 59)",
+          "oklch(49% 0.007 59)",
+          "oklch(61% 0.008 59)",
+          "oklch(72% 0.006 59)",
+          "oklch(84% 0.004 59)",
+          "oklch(95% 0.002 59)"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Marfim",
+        "canonical": "#ece4d3",
+        "oklch": "oklch(92.1% 0.024 86)",
+        "tonalRamp": [
+          "oklch(15% 0.004 86)",
+          "oklch(26% 0.006 86)",
+          "oklch(38% 0.012 86)",
+          "oklch(49% 0.018 86)",
+          "oklch(61% 0.024 86)",
+          "oklch(72% 0.018 86)",
+          "oklch(84% 0.012 86)",
+          "oklch(95% 0.005 86)"
+        ]
+      },
+      "warm-text": {
+        "role": "neutral",
+        "displayName": "Marfim de leitura",
+        "canonical": "#d6ccba",
+        "oklch": "oklch(84.8% 0.027 82)",
+        "tonalRamp": [
+          "oklch(15% 0.004 82)",
+          "oklch(26% 0.007 82)",
+          "oklch(38% 0.014 82)",
+          "oklch(49% 0.020 82)",
+          "oklch(61% 0.026 82)",
+          "oklch(72% 0.020 82)",
+          "oklch(84% 0.013 82)",
+          "oklch(95% 0.006 82)"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Pedra",
+        "canonical": "#a0968a",
+        "oklch": "oklch(67.8% 0.021 72)",
+        "tonalRamp": [
+          "oklch(15% 0.003 72)",
+          "oklch(26% 0.005 72)",
+          "oklch(38% 0.011 72)",
+          "oklch(49% 0.016 72)",
+          "oklch(61% 0.021 72)",
+          "oklch(72% 0.015 72)",
+          "oklch(84% 0.010 72)",
+          "oklch(95% 0.005 72)"
+        ]
+      },
+      "brass": {
+        "role": "primary",
+        "displayName": "Latão",
+        "canonical": "#b79a62",
+        "oklch": "oklch(70.0% 0.082 83)",
+        "tonalRamp": [
+          "oklch(15% 0.012 83)",
+          "oklch(26% 0.021 83)",
+          "oklch(38% 0.041 83)",
+          "oklch(49% 0.062 83)",
+          "oklch(61% 0.080 83)",
+          "oklch(72% 0.060 83)",
+          "oklch(84% 0.039 83)",
+          "oklch(95% 0.018 83)"
+        ]
+      },
+      "brass-light": {
+        "role": "primary",
+        "displayName": "Latão claro",
+        "canonical": "#d6bd88",
+        "oklch": "oklch(80.7% 0.075 85)",
+        "tonalRamp": [
+          "oklch(15% 0.011 85)",
+          "oklch(26% 0.019 85)",
+          "oklch(38% 0.038 85)",
+          "oklch(49% 0.057 85)",
+          "oklch(61% 0.074 85)",
+          "oklch(72% 0.055 85)",
+          "oklch(84% 0.036 85)",
+          "oklch(95% 0.017 85)"
+        ]
+      },
+      "error-rose": {
+        "role": "tertiary",
+        "displayName": "Rosa de erro",
+        "canonical": "#e3a08f",
+        "oklch": "oklch(76.6% 0.084 35)",
+        "tonalRamp": [
+          "oklch(15% 0.013 35)",
+          "oklch(26% 0.021 35)",
+          "oklch(38% 0.043 35)",
+          "oklch(49% 0.064 35)",
+          "oklch(61% 0.083 35)",
+          "oklch(72% 0.061 35)",
+          "oklch(84% 0.040 35)",
+          "oklch(95% 0.019 35)"
+        ]
+      },
+      "score-paper": {
+        "role": "neutral",
+        "displayName": "Papel da partitura",
+        "canonical": "#efe7d6",
+        "oklch": "oklch(93.0% 0.024 86)",
+        "tonalRamp": [
+          "oklch(15% 0.004 86)",
+          "oklch(26% 0.006 86)",
+          "oklch(38% 0.012 86)",
+          "oklch(49% 0.018 86)",
+          "oklch(61% 0.024 86)",
+          "oklch(72% 0.018 86)",
+          "oklch(84% 0.012 86)",
+          "oklch(95% 0.005 86)"
+        ]
+      },
+      "score-ink": {
+        "role": "neutral",
+        "displayName": "Tinta da partitura",
+        "canonical": "#241c15",
+        "oklch": "oklch(23.4% 0.018 63)",
+        "tonalRamp": [
+          "oklch(15% 0.003 63)",
+          "oklch(26% 0.005 63)",
+          "oklch(38% 0.009 63)",
+          "oklch(49% 0.014 63)",
+          "oklch(61% 0.018 63)",
+          "oklch(72% 0.013 63)",
+          "oklch(84% 0.009 63)",
+          "oklch(95% 0.004 63)"
+        ]
+      },
+      "score-sepia": {
+        "role": "secondary",
+        "displayName": "Sépia da partitura",
+        "canonical": "#7a5424",
+        "oklch": "oklch(47.7% 0.081 70)",
+        "tonalRamp": [
+          "oklch(15% 0.012 70)",
+          "oklch(26% 0.021 70)",
+          "oklch(38% 0.041 70)",
+          "oklch(49% 0.062 70)",
+          "oklch(61% 0.080 70)",
+          "oklch(72% 0.059 70)",
+          "oklch(84% 0.039 70)",
+          "oklch(95% 0.018 70)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o nome na abertura e na página estática."
+      },
+      "headline": {
+        "displayName": "Título de painel",
+        "purpose": "Título de cada seção, com numeral romano em itálico latão."
+      },
+      "title": {
+        "displayName": "Subtítulo",
+        "purpose": "Subtítulos dentro do painel."
+      },
+      "lede": {
+        "displayName": "Destaque",
+        "purpose": "Frase de abertura de cada seção, em itálico."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Texto corrido, até 62 caracteres por linha."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Versaletes espaçados: subtítulos, rótulos, botões e a dica sob a partitura."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-side",
+        "value": "-18px 0 60px rgb(0 0 0 / 0.55)",
+        "purpose": "Separa o painel lateral da cena."
+      },
+      {
+        "name": "panel-sheet",
+        "value": "0 -18px 50px rgb(0 0 0 / 0.55)",
+        "purpose": "Separa a folha de baixo da cena nas telas em pé."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entradas e respostas da interface."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Trocas de estado simétricas."
+      },
+      {
+        "name": "dur-1",
+        "value": "160ms",
+        "purpose": "Pressão de botão."
+      },
+      {
+        "name": "dur-2",
+        "value": "260ms",
+        "purpose": "Hover, cor e bordas."
+      },
+      {
+        "name": "dur-3",
+        "value": "380ms",
+        "purpose": "Painéis e cabeçalho (o deslocamento do painel leva 520ms)."
+      },
+      {
+        "name": "camera",
+        "value": "1.6s–2.4s, power2.inOut",
+        "purpose": "Movimentos de câmera entre seções; a interface só entra depois."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0s nas transições; cortes com véu de 0.22s + 0.45s",
+        "purpose": "Preferência de movimento reduzido ou ?calmo."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "portrait-sheet",
+        "value": "(max-width: 760px), (max-aspect-ratio: 17/20) and (max-width: 1100px)"
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 760px"
+      },
+      {
+        "name": "narrow-column",
+        "value": "@container (max-width: 20rem)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação principal de cada tela: Ver o site, Enviar pelo WhatsApp, Marcar uma aula.",
+      "html": "<button class=\"ds-btn-primary\">Ver o site</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:none;border:1px solid var(--c-brass,#b79a62);border-radius:0;color:var(--c-ivory,#ece4d3);font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:background-color 260ms cubic-bezier(0.16,1,0.3,1),border-color 260ms cubic-bezier(0.16,1,0.3,1),transform 160ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-primary:hover{background:rgb(183 154 98 / 0.14);border-color:var(--c-brass-hi,#d6bd88)}.ds-btn-primary:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:3px}.ds-btn-primary:active{transform:scale(0.97)}"
+    },
+    {
+      "name": "Botão discreto",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Ações secundárias como Voltar à partitura.",
+      "html": "<button class=\"ds-btn-quiet\">Voltar à partitura</button>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;background:none;border:0;color:var(--c-stone,#a0968a);font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:color 260ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-quiet:hover{color:var(--c-ivory,#ece4d3)}.ds-btn-quiet:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:3px}"
+    },
+    {
+      "name": "Cabeçalho",
+      "kind": "nav",
+      "refersTo": "masthead-cta",
+      "description": "Marca à esquerda e WhatsApp à direita, visível depois da revelação.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-mast__mark\" href=\"#\">Diogo <em>Pianista</em></a><a class=\"ds-mast__cta\" href=\"#\">WhatsApp</a></header>",
+      "css": ".ds-mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;background:var(--c-stage,#0f0d0b)}.ds-mast__mark{font:500 1.375rem/1 'Bodoni Moda Variable','Bodoni Moda',serif;color:var(--c-ivory,#ece4d3);text-decoration:none}.ds-mast__mark em{font-style:italic;font-weight:400;color:var(--c-stone,#a0968a)}.ds-mast__cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgb(236 228 211 / 0.28);color:var(--c-ivory,#ece4d3);font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:border-color 260ms,background-color 260ms}.ds-mast__cta:hover{border-color:var(--c-brass,#b79a62);background:rgb(183 154 98 / 0.1)}.ds-mast__cta:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:3px}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campos do formulário de contato, com erro em rosa.",
+      "html": "<label class=\"ds-field\"><span>Nome</span><input placeholder=\"\"></label>",
+      "css": ".ds-field{display:grid;gap:8px}.ds-field span{font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-stone,#a0968a)}.ds-field input{min-height:48px;padding:12px 16px;font:400 1rem/1.4 'Jost Variable','Jost',sans-serif;background:var(--c-raise,#1d1916);border:1px solid rgb(236 228 211 / 0.28);border-radius:0;color:var(--c-ivory,#ece4d3);transition:border-color 260ms}.ds-field input:hover{border-color:var(--c-stone,#a0968a)}.ds-field input:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:0;border-color:transparent}.ds-field input[aria-invalid='true']{border-color:var(--c-error,#e3a08f)}"
+    },
+    {
+      "name": "Título de painel",
+      "kind": "custom",
+      "refersTo": "section-panel",
+      "description": "Numeral romano em latão, título em Bodoni, subtítulo em versaletes e filete de latão.",
+      "html": "<div class=\"ds-panel\"><h2 class=\"ds-panel__title\"><span>I.</span> Prelúdio <small>Sobre mim</small></h2><p class=\"ds-panel__lede\">Tenho 23 anos e a música é a minha vida.</p></div>",
+      "css": ".ds-panel{padding:32px;background:var(--c-panel,#14110f);color:var(--c-text,#d6ccba)}.ds-panel__title{margin:0;font:400 3rem/1 'Bodoni Moda Variable','Bodoni Moda',serif;font-variation-settings:'opsz' 72;letter-spacing:-0.012em;color:var(--c-ivory,#ece4d3)}.ds-panel__title span{font-style:italic;font-weight:500;font-size:0.62em;color:var(--c-brass,#b79a62)}.ds-panel__title small{display:block;margin-top:16px;font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-stone,#a0968a)}.ds-panel__title::after{content:'';display:block;width:56px;height:1px;margin-top:24px;background:var(--c-brass,#b79a62)}.ds-panel__lede{margin:24px 0 0;font:italic 400 1.375rem/1.4 'Bodoni Moda Variable','Bodoni Moda',serif;color:var(--c-ivory,#ece4d3)}"
+    },
+    {
+      "name": "Lista de dados",
+      "kind": "custom",
+      "refersTo": "section-panel",
+      "description": "Pares de rótulo latão e valor marfim, separados por filetes.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Desde os 13</dt><dd>Professor de música</dd></div><div><dt>Desde os 14</dt><dd>Orquestra Harmonia Celeste</dd></div></dl>",
+      "css": ".ds-facts{margin:0;border-top:1px solid rgb(236 228 211 / 0.14)}.ds-facts div{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;padding:12px 0;border-bottom:1px solid rgb(236 228 211 / 0.14)}.ds-facts dt{font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-brass,#b79a62);padding-top:0.3em}.ds-facts dd{margin:0;font:400 1.0625rem/1.65 'Jost Variable','Jost',sans-serif;color:var(--c-ivory,#ece4d3)}"
+    },
+    {
+      "name": "Pergunta frequente",
+      "kind": "custom",
+      "refersTo": "section-panel",
+      "description": "details nativo com o + desenhado em latão.",
+      "html": "<details class=\"ds-faq\"><summary>Preciso ter um piano em casa?</summary><p>O ideal é ter pelo menos um teclado sensitivo.</p></details>",
+      "css": ".ds-faq{border-top:1px solid rgb(236 228 211 / 0.14);border-bottom:1px solid rgb(236 228 211 / 0.14);color:var(--c-text,#d6ccba);font:400 1.0625rem/1.65 'Jost Variable','Jost',sans-serif}.ds-faq summary{position:relative;list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;padding:16px 48px 16px 0;color:var(--c-ivory,#ece4d3);font-weight:500}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary::before,.ds-faq summary::after{content:'';position:absolute;right:8px;top:50%;width:14px;height:1px;background:var(--c-brass,#b79a62);transition:transform 260ms cubic-bezier(0.16,1,0.3,1)}.ds-faq summary::after{transform:rotate(90deg)}.ds-faq[open] summary::after{transform:rotate(0deg)}.ds-faq summary:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:3px}.ds-faq p{margin:0;padding:0 48px 24px 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O programa de um recital noturno",
+    "overview": "O site é o programa impresso de um recital à noite, entregue dentro da sala de concerto. O palco é preto quente e o único objeto claro é a partitura na estante. A interface fala como um programa de concerto: títulos em Didone, numeração romana em itálico, versaletes espaçados e filetes finos de latão.",
+    "keyCharacteristics": [
+      "Palco preto quente, texto marfim, um único acento de latão.",
+      "Bodoni Moda com tamanho óptico casado ao corpo; Jost em versaletes espaçados para rótulos.",
+      "Cantos retos em tudo; profundidade vem da cena 3D e da luz, não de sombras na interface.",
+      "O menu é uma partitura de verdade dentro da cena, com um menu HTML equivalente para teclado e leitores de tela."
+    ],
+    "rules": [
+      {
+        "name": "A Regra do Latão Raro",
+        "body": "O latão só aparece em linhas de 1 px, numerais, rótulos, foco e no tom de 14% do botão principal em hover. Nunca em áreas preenchidas.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Único Papel",
+        "body": "O único papel claro é a partitura dentro da cena. Nenhum painel, cartão ou botão da interface é claro.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Tamanho Óptico",
+        "body": "Cada uso da Bodoni declara o seu tamanho óptico: 96 na abertura, 72 nos títulos, 36 nos subtítulos e 28 na marca. A mesma letra nunca é só ampliada.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra Sem Sobretítulo",
+        "body": "Não há linha em versaletes acima de um título. O subtítulo vem embaixo, como num programa impresso.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Luz, Não da Sombra",
+        "body": "Nada na interface flutua com sombra. Se algo precisa se destacar, ganha luz na cena (o realce da partitura, o foco que abre no Contato) ou um filete de latão.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar o latão só em filetes de 1 px, numerais, rótulos, foco e no tom de 14% do botão principal em hover.",
+      "Do declarar o tamanho óptico da Bodoni em cada uso: 96, 72, 36 ou 28.",
+      "Do escrever rótulos em Jost 500, maiúsculas, 0.75rem e espaçamento 0.18em.",
+      "Do manter cantos retos (0 px) em botões, campos, painéis e fotos.",
+      "Do abrir os painéis só depois que a câmera assenta. A câmera anda de 1,6 a 2,4 s; a interface responde de 150 a 520 ms.",
+      "Do pôr o texto no lado livre da cena: à direita na tela deitada, na folha de baixo na tela em pé."
+    ],
+    "donts": [
+      "Don't usar vidro fosco, cartões com sombra, quadradinhos de ícone ou cantos arredondados.",
+      "Don't criar uma segunda cor de acento. O rosa de erro serve só para erros do formulário.",
+      "Don't usar papel claro na interface. O único papel claro é a partitura dentro da cena.",
+      "Don't pôr sobretítulo em versaletes acima de um título.",
+      "Don't usar som de qualquer tipo."
+    ]
+  }
+}
