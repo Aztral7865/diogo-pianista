@@ -66,7 +66,9 @@ export function setupContactForm(): void {
 
     const data = Object.fromEntries(fields.map((f) => [f.name, f.el.value.trim()])) as Record<Field, string>;
     const url = buildWhatsAppUrl(data);
-    const win = window.open(url, '_blank', 'noopener');
+    // sem 'noopener' na chamada: com ele window.open sempre devolve null e não daria para saber se o navegador bloqueou
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
     status.textContent = '';
     const link = document.createElement('a');
     link.href = url;
