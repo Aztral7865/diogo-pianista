@@ -58,7 +58,7 @@ export class Stage {
       composer.addPass(new RenderPass(this.scene, this.camera));
       const effects = [];
       if (quality.bloom) {
-        effects.push(new BloomEffect({ luminanceThreshold: 0.92, luminanceSmoothing: 0.25, intensity: 0.32, mipmapBlur: true, radius: 0.72 }));
+        effects.push(new BloomEffect({ luminanceThreshold: 0.96, luminanceSmoothing: 0.2, intensity: 0.2, mipmapBlur: true, radius: 0.6 }));
       }
       effects.push(new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }));
       effects.push(new VignetteEffect({ offset: 0.32, darkness: 0.62 }));

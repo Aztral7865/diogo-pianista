@@ -14,6 +14,6 @@
   "quality": {
     "high": { "dprMax": 2, "shadowMapSize": 2048, "post": true, "bloom": true, "interior": true, "particles": 52000, "pageTexScale": 1 },
     "medium": { "dprMax": 1.5, "shadowMapSize": 1024, "post": true, "bloom": false, "interior": true, "particles": 30000, "pageTexScale": 0.8 },
-    "low": { "dprMax": 1, "shadowMapSize": 0, "post": false, "bloom": false, "interior": false, "particles": 14000, "pageTexScale": 0.6 }
+    "low": { "dprMax": 1, "shadowMapSize": 0, "post": false, "bloom": false, "interior": true, "particles": 14000, "pageTexScale": 0.6 }
   }
 }

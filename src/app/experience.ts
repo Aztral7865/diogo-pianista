@@ -10,7 +10,7 @@ import { Score } from '../menu/score';
 import { Materialization, type MaterializeMode } from '../materialization/materialize';
 import { fetchWithProgress, LoaderView, Progress } from './loading';
 import { detectTier, FrameBudget, lowerTier, profileOf } from './quality';
-import { menu, poseFor, poses, timings, type PoseName, type SectionId, type Vec3 } from './config';
+import { menu, poseFor, poses, PORTRAIT_BELOW, timings, type PoseName, type SectionId, type Vec3 } from './config';
 import { StateMachine, isSection, type StateName } from './state';
 import { announce, asset, debugMode, isCoarsePointer, params, reducedMotion, root } from './env';
 import { closePanels, initPanels, openPanel, setInert } from '../ui/panels';
@@ -58,7 +58,7 @@ export async function startExperience(): Promise<void> {
   stage.scene.add(piano.root);
   restProgress(0.35);
 
-  const score = await Score.create(piano, stage.renderer, quality.pageTexScale);
+  const score = await Score.create(piano, stage.renderer, quality.pageTexScale, stage.aspect < PORTRAIT_BELOW);
   stage.scene.add(score.group);
   restProgress(0.6);
 
@@ -168,7 +168,8 @@ export async function startExperience(): Promise<void> {
         rig.live.position.set(center.x + Math.sin(a) * r, y, center.z + Math.cos(a) * r);
         rig.live.target.lerpVectors(start.target, end.target, s);
         rig.live.fov = MathUtils.lerp(start.fov, end.fov, s);
-        rig.live.shift = 0;
+        rig.live.shift = MathUtils.lerp(start.shift, end.shift, s);
+        rig.live.shiftY = MathUtils.lerp(start.shiftY, end.shiftY, s);
       },
       onComplete: () => { finishReveal = null; resolve(); },
     });
@@ -260,6 +261,7 @@ export async function startExperience(): Promise<void> {
       rig.breathAmplitude = calm ? 0 : 0.004;
       rig.parallaxStrength = calm || isCoarsePointer() ? 0 : 0.012;
       announce('Partitura. Escolha um movimento.');
+      history.replaceState(null, '', '#partitura');
       return;
     }
     if (isSection(to)) {
@@ -277,6 +279,8 @@ export async function startExperience(): Promise<void> {
       await enterSection(to, calm);
       openPanel(to);
       announce(SECTION_TITLES[to]);
+      // o endereço acompanha a seção (sem criar histórico): dá para copiar e mandar o link do Contato
+      history.replaceState(null, '', `#${to}`);
     }
   };
 
@@ -338,7 +342,10 @@ export async function startExperience(): Promise<void> {
     studio.update(elapsed, stage.renderer.getPixelRatio());
     if (keysDirty) { piano.syncKeys(); keysDirty = false; }
   });
-  stage.onResize(() => {
+  rig.setViewport(stage.width, stage.height);
+  stage.onResize((w, h) => {
+    rig.setViewport(w, h);
+    score.setLargeType(stage.aspect < PORTRAIT_BELOW);
     if (machine.isBusy) return;
     const s = machine.current;
     if (s === 'intro' || s === 'menu' || isSection(s)) rig.set(pose(s === 'intro' ? 'intro' : s === 'menu' ? 'menu' : s));

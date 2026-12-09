@@ -19,6 +19,8 @@ export function openPanel(id: SectionId): void {
   if (heading) {
     heading.setAttribute('tabindex', '-1');
     heading.focus({ preventScroll: true });
+    // se o painel ainda não estiver visível neste quadro, o foco não pega: tenta de novo no próximo
+    if (document.activeElement !== heading) requestAnimationFrame(() => heading.focus({ preventScroll: true }));
   }
 }
 

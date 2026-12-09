@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aztral7865.github.io/diogo-pianista/sitemap.xml

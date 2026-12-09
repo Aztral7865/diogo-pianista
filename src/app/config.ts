@@ -12,6 +12,13 @@ export interface Pose {
   fov: number;
   /** Posição horizontal do alvo na tela, de -1 (esquerda) a 1 (direita). */
   shift: number;
+  /** Posição vertical do alvo na tela, de -1 (embaixo) a 1 (em cima). */
+  shiftY?: number;
+  /**
+   * Proporção de tela (largura/altura) para a qual a pose foi composta. Em telas mais estreitas,
+   * a câmera recua na mesma direção para manter a largura enquadrada.
+   */
+  fitAspect?: number;
 }
 
 export interface ResponsivePose {
@@ -60,7 +67,12 @@ export const sceneConfig = sceneJson as unknown as typeof sceneJson & {
   quality: Record<QualityTier, QualityProfile>;
 };
 
+export const PORTRAIT_BELOW = 0.85;
+
 export function poseFor(name: PoseName, aspect: number): Pose {
-  const p = poses[name];
-  return aspect < 0.85 ? p.portrait : p.landscape;
+  const p = aspect < PORTRAIT_BELOW ? poses[name].portrait : poses[name].landscape;
+  if (!p.fitAspect || aspect >= p.fitAspect) return p;
+  const k = p.fitAspect / aspect;
+  const position = p.position.map((v, i) => p.target[i] + (v - p.target[i]) * k) as Vec3;
+  return { ...p, position };
 }

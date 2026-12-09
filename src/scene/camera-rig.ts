@@ -3,13 +3,13 @@ import { MathUtils, Vector2, Vector3, type PerspectiveCamera } from 'three';
 import { gsap } from 'gsap';
 import type { Pose, Vec3 } from '../app/config';
 
-export interface LivePose { position: Vector3; target: Vector3; fov: number; shift: number; }
+export interface LivePose { position: Vector3; target: Vector3; fov: number; shift: number; shiftY: number; }
 
 const toV = (a: Vec3) => new Vector3(a[0], a[1], a[2]);
-export const poseToLive = (p: Pose): LivePose => ({ position: toV(p.position), target: toV(p.target), fov: p.fov, shift: p.shift });
+export const poseToLive = (p: Pose): LivePose => ({ position: toV(p.position), target: toV(p.target), fov: p.fov, shift: p.shift, shiftY: p.shiftY ?? 0 });
 
 export class CameraRig {
-  readonly live: LivePose = { position: new Vector3(0, 2, 6), target: new Vector3(), fov: 30, shift: 0 };
+  readonly live: LivePose = { position: new Vector3(0, 2, 6), target: new Vector3(), fov: 30, shift: 0, shiftY: 0 };
   breathAmplitude = 0;
   breathPeriod = 7.5;
   parallaxStrength = 0;
@@ -19,6 +19,8 @@ export class CameraRig {
   private right = new Vector3();
   private up = new Vector3();
   private forward = new Vector3();
+  private viewW = 1;
+  private viewH = 1;
 
   constructor(private camera: PerspectiveCamera) {}
 
@@ -28,6 +30,7 @@ export class CameraRig {
     this.live.target.copy(p.target);
     this.live.fov = p.fov;
     this.live.shift = p.shift;
+    this.live.shiftY = p.shiftY;
   }
 
   kill(): void { this.tween?.kill(); this.tween = null; }
@@ -38,7 +41,7 @@ export class CameraRig {
    */
   moveTo(p: LivePose, duration: number, ease = 'power2.inOut', lift = 0.18): Promise<void> {
     this.kill();
-    const from: LivePose = { position: this.live.position.clone(), target: this.live.target.clone(), fov: this.live.fov, shift: this.live.shift };
+    const from: LivePose = { position: this.live.position.clone(), target: this.live.target.clone(), fov: this.live.fov, shift: this.live.shift, shiftY: this.live.shiftY };
     const distance = from.position.distanceTo(p.position);
     const control = from.position.clone().lerp(p.position, 0.5);
     control.y += distance * lift;
@@ -59,6 +62,7 @@ export class CameraRig {
           this.live.target.lerpVectors(from.target, p.target, tt);
           this.live.fov = MathUtils.lerp(from.fov, p.fov, t);
           this.live.shift = MathUtils.lerp(from.shift, p.shift, t);
+          this.live.shiftY = MathUtils.lerp(from.shiftY, p.shiftY, t);
         },
         onComplete: () => { this.tween = null; resolve(); },
         onInterrupt: () => resolve(),
@@ -68,6 +72,9 @@ export class CameraRig {
 
   /** Ponteiro em coordenadas normalizadas (-1 a 1). */
   setPointer(x: number, y: number): void { this.parallaxGoal.set(x, y); }
+
+  /** Tamanho da tela em pixels CSS, para o deslocamento de lente. */
+  setViewport(width: number, height: number): void { this.viewW = width; this.viewH = height; }
 
   update(dt: number, elapsed: number): void {
     this.parallax.lerp(this.parallaxGoal, 1 - Math.exp(-dt * 2.5));
@@ -84,8 +91,10 @@ export class CameraRig {
       .addScaledVector(this.up, breathY + this.parallax.y * this.parallaxStrength * 0.6);
     cam.lookAt(this.live.target);
     cam.fov = this.live.fov;
-    const filmWidth = cam.getFilmWidth();
-    cam.filmOffset = -this.live.shift * filmWidth * 0.5;
+    // Desloca o enquadramento (o alvo vai para a esquerda/direita ou para cima) sem girar a câmera:
+    // assim o assunto fica na parte da tela que os painéis não cobrem.
+    const vw = this.viewW, vh = this.viewH;
+    cam.setViewOffset(vw, vh, -this.live.shift * vw * 0.5, this.live.shiftY * vh * 0.5, vw, vh);
     cam.updateProjectionMatrix();
   }
 }
