@@ -1,5 +1,5 @@
 {
-  "_doc": "Tempos em segundos. A câmera lidera; os painéis entram só depois que ela assenta.",
+  "_doc": "Tempos em segundos. A câmera lidera; os painéis entram só depois que ela assenta. No Sobre, o painel entra sobrePanelAt segundos depois que a materialização começa (quando a foto começa a se formar), sem esperar as partículas terminarem. resettle: reenquadramento quando a tela muda de tamanho no meio de uma viagem.",
   "loaderMinVisible": 0.9,
   "introBreathAmplitude": 0.035,
   "introBreathPeriod": 7.5,
@@ -9,10 +9,11 @@
   "approach": 2.8,
   "sectionMove": 2.1,
   "menuReturn": 1.9,
-  "panelDelayAfterCamera": 0.05,
   "lidOpen": 2.2,
   "keyPress": 0.12,
   "keyRelease": 0.28,
   "materialize": 3.2,
-  "reducedMotionFade": 0.45
+  "sobrePanelAt": 1.6,
+  "reducedMotionFade": 0.45,
+  "resettle": 0.5
 }

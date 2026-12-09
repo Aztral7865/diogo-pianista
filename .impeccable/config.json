@@ -1,3 +1,27 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "rgb(0, 0, 0)",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T10:09:06.714Z",
+        "reason": "Claude verificou: a varredura de arquivo lê o index.html sem a folha de estilo que o Vite injeta por src/main.ts; renderizado, o link de pular usa marfim e preto de palco do DESIGN.md e as varreduras de URL não acusam nada"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "palatino linotype",
+        "files": [
+          "docs/direcoes.html"
+        ],
+        "createdAt": "2026-12-09T11:13:16.514Z",
+        "reason": "Claude decided: docs/direcoes.html is the direction board from the shaping phase; option C (Camara, not chosen) shows Palatino on purpose"
+      }
+    ]
+  }
 }

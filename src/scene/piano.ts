@@ -62,6 +62,8 @@ function buildMaterials(): Record<string, Material> {
 
 const KEY_EBONY = new MeshPhysicalMaterial({ color: 0x0b0b0b, roughness: 0.34, clearcoat: 0.45, clearcoatRoughness: 0.22 });
 
+const INTERIOR_PARTS: PartName[] = ['Strings', 'Pins', 'Interior', 'Action'];
+
 export class Piano {
   readonly root = new Group();
   readonly parts = {} as Record<PartName, Object3D>;
@@ -111,7 +113,7 @@ export class Piano {
     for (const n of ['Body', 'Lid', 'LidFront', 'MusicStand', 'Bench', 'LidProp', 'Fallboard'] as PartName[]) {
       this.parts[n].traverse((o) => { if ((o as Mesh).isMesh) { o.castShadow = true; o.receiveShadow = n === 'Body' || n === 'Bench'; } });
     }
-    for (const n of ['Strings', 'Pins', 'Interior', 'Action'] as PartName[]) this.parts[n].visible = false;
+    for (const n of INTERIOR_PARTS) this.parts[n].visible = false;
 
     this.patchKeys();
     this.root.add(scene);
@@ -174,7 +176,13 @@ export class Piano {
     this.parts.Lid.rotation.z = angle;
     this.parts.LidProp.rotation.z = -this.propAngleFor(angle);
     const showInterior = this.interiorAllowed && amount > 0.001;
-    for (const n of ['Strings', 'Pins', 'Interior', 'Action'] as PartName[]) this.parts[n].visible = showInterior;
+    for (const n of INTERIOR_PARTS) this.parts[n].visible = showInterior;
+  }
+
+  /** Só na carga: deixa as peças internas visíveis enquanto os shaders delas compilam (a tampa abre sem travar). */
+  revealInteriorForCompile(show: boolean): void {
+    if (!this.interiorAllowed) return;
+    for (const n of INTERIOR_PARTS) this.parts[n].visible = show;
   }
 
   get interiorEnabled(): boolean { return this.interiorAllowed; }

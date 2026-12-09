@@ -1,6 +1,6 @@
 import './styles/main.css';
 import { setupContactForm } from './ui/contact-form';
-import { root } from './app/env';
+import { params, root } from './app/env';
 
 /** Sem WebGL2 (ou se a cena falhar), o site continua inteiro em modo estático. */
 function fallBackToStatic(reason: unknown): void {
@@ -16,8 +16,15 @@ function fallBackToStatic(reason: unknown): void {
 
 setupContactForm();
 
+// Dados de pior caso para testar a interface (?dados=pior). Só em desenvolvimento: some do build.
+if (import.meta.env.DEV && params.has('dados')) {
+  void import('./debug/pior-caso').then(({ startWorstCase }) => startWorstCase(params.get('dados')));
+}
+
 if (root.classList.contains('is-3d')) {
   import('./app/experience')
     .then(({ startExperience }) => startExperience())
     .catch(fallBackToStatic);
+} else {
+  document.getElementById('palco')?.remove(); // sem 3D, a tela de desenho não serve para nada
 }

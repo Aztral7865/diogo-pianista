@@ -123,6 +123,7 @@ const PHOTO_FRAG = /* glsl */`
 export class Materialization {
   readonly group = new Group();
   private points: Points | null = null;
+  private samples: Sampled | null = null; // a amostragem da foto é cara no celular: feita uma vez só
   private photo: Mesh;
   private photoMat: ShaderMaterial;
   private pointsMat: ShaderMaterial | null = null;
@@ -142,6 +143,14 @@ export class Materialization {
     this.group.position.fromArray(cfg.center as Vec3);
     this.group.visible = false;
   }
+
+  /** Na carga: monta as partículas e deixa o grupo visível só durante a compilação dos shaders. */
+  prepareForCompile(pixelRatio: number, origin: Vector3): void {
+    if (this.mode !== 'feixe') this.buildPoints(pixelRatio, origin);
+    this.group.visible = true;
+  }
+
+  endCompile(): void { this.group.visible = false; }
 
   /** Vira o plano para a câmera (só no eixo vertical) e aplica o ajuste fino de giro. */
   faceTowards(cameraPosition: Vector3): void {
@@ -163,7 +172,7 @@ export class Materialization {
 
   private buildPoints(pixelRatio: number, origin: Vector3): void {
     if (this.points) return;
-    const s = sampleCutout(this.cutout, this.particleCount);
+    const s = (this.samples ??= sampleCutout(this.cutout, this.particleCount));
     const geo = new BufferGeometry();
     geo.setAttribute('position', new Float32BufferAttribute(s.positions, 3));
     geo.setAttribute('aColor', new Float32BufferAttribute(s.colors, 3));
@@ -187,6 +196,7 @@ export class Materialization {
   /** Materializa. origin: de onde as partículas saem (as teclas). */
   play(duration: number, pixelRatio: number, origin: Vector3, calm: boolean): Promise<void> {
     this.timeline?.kill();
+    this.stopTweens();
     this.group.visible = true;
     this.group.updateMatrixWorld(true);
     const reveal = this.photoMat.uniforms.uReveal;
@@ -200,7 +210,11 @@ export class Materialization {
       return new Promise((resolve) => { gsap.to(beam, { value: 1.15, duration: duration * 0.8, ease: 'power2.inOut', onComplete: resolve }); });
     }
     this.buildPoints(pixelRatio, origin);
-    const progress = this.pointsMat!.uniforms.uProgress;
+    const u = this.pointsMat!.uniforms;
+    // as partículas podem ter sido montadas na carga: origem (depende do giro do grupo) e densidade de tela atuais
+    u.uPixelRatio.value = pixelRatio;
+    u.uOrigin.value.copy(this.group.worldToLocal(origin.clone()));
+    const progress = u.uProgress;
     progress.value = 0; reveal.value = 0; beam.value = 1;
     return new Promise((resolve) => {
       this.timeline = gsap.timeline({ onComplete: resolve })
@@ -209,17 +223,25 @@ export class Materialization {
     });
   }
 
-  /** Some e libera a memória das partículas. */
+  /** Some. As partículas ficam montadas (pouca memória): remontá-las a cada visita recompilaria o shader no meio da viagem. */
   vanish(duration: number): Promise<void> {
     this.timeline?.kill();
+    this.stopTweens();
     const reveal = this.photoMat.uniforms.uReveal;
     return new Promise((resolve) => {
       gsap.to(reveal, {
         value: 0, duration, ease: 'power1.in',
-        onComplete: () => { this.group.visible = false; this.disposePoints(); resolve(); },
+        onComplete: () => { this.group.visible = false; resolve(); },
       });
       if (this.pointsMat) gsap.to(this.pointsMat.uniforms.uProgress, { value: 0, duration, ease: 'power1.in' });
     });
+  }
+
+  /** Para o que ainda corre: um sumiço pela metade não pode esconder a aparição seguinte (nem o contrário). */
+  private stopTweens(): void {
+    const u = this.photoMat.uniforms;
+    gsap.killTweensOf([u.uReveal, u.uBeam]);
+    if (this.pointsMat) gsap.killTweensOf(this.pointsMat.uniforms.uProgress);
   }
 
   private disposePoints(): void {

@@ -87,14 +87,14 @@
       "stone": {
         "role": "neutral",
         "displayName": "Pedra",
-        "canonical": "#a0968a",
-        "oklch": "oklch(67.8% 0.021 72)",
+        "canonical": "#a79d91",
+        "oklch": "oklch(70.1% 0.021 72)",
         "tonalRamp": [
           "oklch(15% 0.003 72)",
           "oklch(26% 0.005 72)",
           "oklch(38% 0.011 72)",
           "oklch(49% 0.016 72)",
-          "oklch(61% 0.021 72)",
+          "oklch(61% 0.020 72)",
           "oklch(72% 0.015 72)",
           "oklch(84% 0.010 72)",
           "oklch(95% 0.005 72)"
@@ -216,7 +216,7 @@
       },
       "body": {
         "displayName": "Texto",
-        "purpose": "Texto corrido, até 62 caracteres por linha."
+        "purpose": "Texto corrido, em colunas de 52ch (cerca de 75 caracteres por linha, porque a Jost é estreita)."
       },
       "label": {
         "displayName": "Rótulo",
@@ -302,7 +302,7 @@
       "refersTo": "button-quiet",
       "description": "Ações secundárias como Voltar à partitura.",
       "html": "<button class=\"ds-btn-quiet\">Voltar à partitura</button>",
-      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;background:none;border:0;color:var(--c-stone,#a0968a);font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:color 260ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-quiet:hover{color:var(--c-ivory,#ece4d3)}.ds-btn-quiet:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:3px}"
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;background:none;border:0;color:var(--c-stone,#a79d91);font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:color 260ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-quiet:hover{color:var(--c-ivory,#ece4d3)}.ds-btn-quiet:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:3px}"
     },
     {
       "name": "Cabeçalho",
@@ -310,7 +310,7 @@
       "refersTo": "masthead-cta",
       "description": "Marca à esquerda e WhatsApp à direita, visível depois da revelação.",
       "html": "<header class=\"ds-mast\"><a class=\"ds-mast__mark\" href=\"#\">Diogo <em>Pianista</em></a><a class=\"ds-mast__cta\" href=\"#\">WhatsApp</a></header>",
-      "css": ".ds-mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;background:var(--c-stage,#0f0d0b)}.ds-mast__mark{font:500 1.375rem/1 'Bodoni Moda Variable','Bodoni Moda',serif;color:var(--c-ivory,#ece4d3);text-decoration:none}.ds-mast__mark em{font-style:italic;font-weight:400;color:var(--c-stone,#a0968a)}.ds-mast__cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgb(236 228 211 / 0.28);color:var(--c-ivory,#ece4d3);font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:border-color 260ms,background-color 260ms}.ds-mast__cta:hover{border-color:var(--c-brass,#b79a62);background:rgb(183 154 98 / 0.1)}.ds-mast__cta:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:3px}"
+      "css": ".ds-mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;background:var(--c-stage,#0f0d0b)}.ds-mast__mark{font:500 1.375rem/1 'Bodoni Moda Variable','Bodoni Moda',serif;color:var(--c-ivory,#ece4d3);text-decoration:none}.ds-mast__mark em{font-style:italic;font-weight:400;color:var(--c-stone,#a79d91)}.ds-mast__cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgb(236 228 211 / 0.28);color:var(--c-ivory,#ece4d3);font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:border-color 260ms,background-color 260ms}.ds-mast__cta:hover{border-color:var(--c-brass,#b79a62);background:rgb(183 154 98 / 0.1)}.ds-mast__cta:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:3px}"
     },
     {
       "name": "Campo de texto",
@@ -318,7 +318,7 @@
       "refersTo": "input",
       "description": "Campos do formulário de contato, com erro em rosa.",
       "html": "<label class=\"ds-field\"><span>Nome</span><input placeholder=\"\"></label>",
-      "css": ".ds-field{display:grid;gap:8px}.ds-field span{font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-stone,#a0968a)}.ds-field input{min-height:48px;padding:12px 16px;font:400 1rem/1.4 'Jost Variable','Jost',sans-serif;background:var(--c-raise,#1d1916);border:1px solid rgb(236 228 211 / 0.28);border-radius:0;color:var(--c-ivory,#ece4d3);transition:border-color 260ms}.ds-field input:hover{border-color:var(--c-stone,#a0968a)}.ds-field input:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:0;border-color:transparent}.ds-field input[aria-invalid='true']{border-color:var(--c-error,#e3a08f)}"
+      "css": ".ds-field{display:grid;gap:8px}.ds-field span{font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-stone,#a79d91)}.ds-field input{min-height:48px;padding:12px 16px;font:400 1rem/1.4 'Jost Variable','Jost',sans-serif;background:var(--c-raise,#1d1916);border:1px solid rgb(236 228 211 / 0.28);border-radius:0;color:var(--c-ivory,#ece4d3);transition:border-color 260ms}.ds-field input:hover{border-color:var(--c-stone,#a79d91)}.ds-field input:focus-visible{outline:2px solid var(--c-brass-hi,#d6bd88);outline-offset:0;border-color:transparent}.ds-field input[aria-invalid='true']{border-color:var(--c-error,#e3a08f)}"
     },
     {
       "name": "Título de painel",
@@ -326,7 +326,7 @@
       "refersTo": "section-panel",
       "description": "Numeral romano em latão, título em Bodoni, subtítulo em versaletes e filete de latão.",
       "html": "<div class=\"ds-panel\"><h2 class=\"ds-panel__title\"><span>I.</span> Prelúdio <small>Sobre mim</small></h2><p class=\"ds-panel__lede\">Tenho 23 anos e a música é a minha vida.</p></div>",
-      "css": ".ds-panel{padding:32px;background:var(--c-panel,#14110f);color:var(--c-text,#d6ccba)}.ds-panel__title{margin:0;font:400 3rem/1 'Bodoni Moda Variable','Bodoni Moda',serif;font-variation-settings:'opsz' 72;letter-spacing:-0.012em;color:var(--c-ivory,#ece4d3)}.ds-panel__title span{font-style:italic;font-weight:500;font-size:0.62em;color:var(--c-brass,#b79a62)}.ds-panel__title small{display:block;margin-top:16px;font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-stone,#a0968a)}.ds-panel__title::after{content:'';display:block;width:56px;height:1px;margin-top:24px;background:var(--c-brass,#b79a62)}.ds-panel__lede{margin:24px 0 0;font:italic 400 1.375rem/1.4 'Bodoni Moda Variable','Bodoni Moda',serif;color:var(--c-ivory,#ece4d3)}"
+      "css": ".ds-panel{padding:32px;background:var(--c-panel,#14110f);color:var(--c-text,#d6ccba)}.ds-panel__title{margin:0;font:400 3rem/1 'Bodoni Moda Variable','Bodoni Moda',serif;font-variation-settings:'opsz' 72;letter-spacing:-0.012em;color:var(--c-ivory,#ece4d3)}.ds-panel__title span{font-style:italic;font-weight:500;font-size:0.62em;color:var(--c-brass,#b79a62)}.ds-panel__title small{display:block;margin-top:16px;font:500 0.75rem/1.2 'Jost Variable','Jost',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-stone,#a79d91)}.ds-panel__title::after{content:'';display:block;width:56px;height:1px;margin-top:24px;background:var(--c-brass,#b79a62)}.ds-panel__lede{margin:24px 0 0;font:italic 400 1.375rem/1.4 'Bodoni Moda Variable','Bodoni Moda',serif;color:var(--c-ivory,#ece4d3)}"
     },
     {
       "name": "Lista de dados",

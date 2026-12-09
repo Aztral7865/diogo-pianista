@@ -95,6 +95,7 @@ export async function startExperience(): Promise<void> {
   let arpeggio: gsap.core.Timeline | null = null;
   const playArpeggio = () => {
     if (reducedMotion()) return;
+    arpeggio?.kill();
     const notes = [27, 31, 34, 39, 43, 46, 51, 46, 43, 39, 34, 31];
     arpeggio = gsap.timeline({ repeat: -1, repeatDelay: 1.1 });
     notes.forEach((k, n) => {
@@ -113,12 +114,20 @@ export async function startExperience(): Promise<void> {
   const keysCenter = () => piano.parts.Keys.getWorldPosition(new Vector3());
 
   const veil = document.querySelector<HTMLElement>('.stage-veil')!;
-  const cutTo = async (p: LivePose, during?: () => void) => {
-    await gsap.to(veil, { opacity: 1, duration: 0.22, ease: 'power1.in' });
-    rig.set(p);
-    during?.();
-    await gsap.to(veil, { opacity: 0, duration: timings.reducedMotionFade, ease: 'power1.out' });
+  // Corte com véu (movimento reduzido). Se um pedido novo chegar no meio, este corte não troca mais
+  // a pose, e o véu do corte seguinte continua de onde este parou (overwrite).
+  const cutTo = async (p: LivePose, signal?: AbortSignal, during?: () => void) => {
+    await gsap.to(veil, { opacity: 1, duration: 0.22, ease: 'power1.in', overwrite: true });
+    if (!signal?.aborted) { rig.set(p); during?.(); }
+    await gsap.to(veil, { opacity: 0, duration: timings.reducedMotionFade, ease: 'power1.out', overwrite: true });
   };
+  /** Espera uma etapa da transição, mas solta na hora em que ela é abandonada por um pedido novo. */
+  const step = (work: PromiseLike<unknown>, signal: AbortSignal): Promise<void> => new Promise((resolve) => {
+    if (signal.aborted) { resolve(); return; }
+    signal.addEventListener('abort', () => resolve(), { once: true });
+    Promise.resolve(work).then(() => resolve(), () => resolve());
+  });
+  const wait = (seconds: number) => new Promise<void>((resolve) => { gsap.delayedCall(seconds, resolve); });
 
   // ---------- revelação: pano, 360° em velocidade constante e chegada à estante ----------
   let revealTween: gsap.core.Tween | null = null;
@@ -198,7 +207,9 @@ export async function startExperience(): Promise<void> {
   const enterSection = async (id: SectionId, calm: boolean) => {
     if (id === 'sobre') {
       materialization.faceTowards(pose('sobre').position);
-      await materialization.play(timings.materialize, stage.renderer.getPixelRatio(), keysCenter(), calm);
+      const done = materialization.play(timings.materialize, stage.renderer.getPixelRatio(), keysCenter(), calm);
+      // o painel entra quando a foto começa a se formar; as partículas terminam ao lado dele
+      await Promise.race([done, wait(timings.sobrePanelAt)]);
     }
     if (id === 'aulas') playArpeggio();
   };
@@ -206,20 +217,29 @@ export async function startExperience(): Promise<void> {
     if (id === 'sobre') await materialization.vanish(calm ? 0.2 : 0.7);
     if (id === 'aulas') stopArpeggio();
     if (id === 'eventos') {
-      gsap.to(interiorLight, { intensity: 0, duration: 0.6 });
-      await gsap.to(lid, { v: 0, duration: calm ? 0.01 : timings.lidOpen * 0.8, ease: 'power2.inOut', onUpdate: () => piano.setLid(lid.v) });
+      gsap.to(interiorLight, { intensity: 0, duration: 0.6, overwrite: 'auto' });
+      await gsap.to(lid, { v: 0, duration: calm ? 0.01 : timings.lidOpen * 0.8, ease: 'power2.inOut', overwrite: 'auto', onUpdate: () => piano.setLid(lid.v) });
     }
-    if (id === 'contato') gsap.to(studio, { beamStrength: 0.05, duration: 1 });
+    if (id === 'contato') gsap.to(studio, { beamStrength: 0.05, duration: 1, overwrite: 'auto' });
   };
   const sectionCameraExtras = (id: SectionId, calm: boolean) => {
     if (id === 'eventos' && piano.interiorEnabled) {
-      gsap.to(lid, { v: 1, duration: calm ? 0.01 : timings.lidOpen, ease: 'power2.inOut', onUpdate: () => piano.setLid(lid.v) });
-      gsap.to(interiorLight, { intensity: 6, duration: 1.6, delay: calm ? 0 : 0.6 });
+      gsap.to(lid, { v: 1, duration: calm ? 0.01 : timings.lidOpen, ease: 'power2.inOut', overwrite: 'auto', onUpdate: () => piano.setLid(lid.v) });
+      gsap.to(interiorLight, { intensity: 6, duration: 1.6, delay: calm ? 0 : 0.6, overwrite: 'auto' });
     }
-    if (id === 'contato') gsap.to(studio, { beamStrength: 0.08, duration: 1.4 });
+    if (id === 'contato') gsap.to(studio, { beamStrength: 0.08, duration: 1.4, overwrite: 'auto' });
   };
 
-  const transition = async (from: StateName, to: StateName): Promise<void> => {
+  // A tela mudou de tamanho durante uma viagem (o celular girou): a pose de chegada foi calculada para
+  // o tamanho antigo, então a câmera se reenquadra quando a viagem termina.
+  let poseStale = false;
+  const settlePose = (name: PoseName) => {
+    if (!poseStale) return;
+    poseStale = false;
+    void rig.moveTo(pose(name), timings.resettle, 'power2.out', 0);
+  };
+
+  const transition = async (from: StateName, to: StateName, signal: AbortSignal): Promise<void> => {
     const calm = reducedMotion();
     if (to === 'intro') {
       rig.set(pose('intro'));
@@ -234,7 +254,7 @@ export async function startExperience(): Promise<void> {
       skipButton.hidden = false;
       if (calm) {
         await cloth.dissolve(timings.reducedMotionFade);
-        await cutTo(pose('menu'), () => { score.reveal.value = 1; });
+        await cutTo(pose('menu'), undefined, () => { score.reveal.value = 1; });
       } else {
         cloth.remove(timings.clothRemove);
         await revealToMenu();
@@ -243,48 +263,78 @@ export async function startExperience(): Promise<void> {
       cloth.dispose();
       return;
     }
+    // Daqui em diante um pedido novo pode abandonar a transição no meio (signal): cada espera passa por
+    // step() e, depois dela, a transição sai sem abrir painel, mover o foco nem anunciar nada.
     if (to === 'menu') {
       setHover(null);
       if (from === 'loading' || from === 'intro') {
+        setInert('.intro', true);
         cloth.dispose();
         rig.set(pose('menu'));
         score.reveal.value = 1;
       }
       if (isSection(from)) {
-        await closePanels();
+        await step(closePanels(), signal);
+        if (signal.aborted) return;
         const exit = exitSection(from, calm);
-        if (calm) await cutTo(pose('menu'));
-        else await rig.moveTo(pose('menu'), timings.menuReturn, 'power2.inOut', 0.12);
-        await exit;
+        await step(calm ? cutTo(pose('menu'), signal) : rig.moveTo(pose('menu'), timings.menuReturn, 'power2.inOut', 0.12), signal);
+        await step(exit, signal);
+        if (signal.aborted) return;
         document.querySelector<HTMLElement>(`.score-nav a[data-nav="${from}"]`)?.focus({ preventScroll: true });
       }
       rig.breathAmplitude = calm ? 0 : 0.004;
       rig.parallaxStrength = calm || isCoarsePointer() ? 0 : 0.012;
+      settlePose('menu');
       announce('Partitura. Escolha um movimento.');
-      history.replaceState(null, '', '#partitura');
+      history.replaceState(history.state, '', '#partitura');
       return;
     }
     if (isSection(to)) {
       setHover(null);
       rig.parallaxStrength = 0;
       rig.breathAmplitude = 0;
-      if (isSection(from)) { await closePanels(); await exitSection(from, calm); }
+      let exit: Promise<void> = Promise.resolve();
+      if (isSection(from)) {
+        await step(closePanels(), signal);
+        if (signal.aborted) return;
+        exit = exitSection(from, calm); // a seção anterior se desfaz enquanto a câmera viaja
+      }
       if (from === 'menu' && !calm) {
         score.setHoverBox(to);
-        await gsap.timeline().to(score.pulse, { value: 1, duration: 0.12, ease: 'power2.out' }).to(score.pulse, { value: 0, duration: 0.3, ease: 'power2.in' });
+        await step(gsap.timeline().to(score.pulse, { value: 1, duration: 0.12, ease: 'power2.out' }).to(score.pulse, { value: 0, duration: 0.3, ease: 'power2.in' }).then(), signal);
+        if (signal.aborted) return;
       }
       sectionCameraExtras(to, calm);
-      if (calm) await cutTo(pose(to));
-      else await rig.moveTo(pose(to), timings.sectionMove, 'power2.inOut', to === 'contato' ? 0.08 : 0.2);
-      await enterSection(to, calm);
+      await step(calm ? cutTo(pose(to), signal) : rig.moveTo(pose(to), timings.sectionMove, 'power2.inOut', to === 'contato' ? 0.08 : 0.2), signal);
+      await step(exit, signal);
+      if (signal.aborted) return;
+      await step(enterSection(to, calm), signal);
+      if (signal.aborted) return;
       openPanel(to);
+      settlePose(to);
       announce(SECTION_TITLES[to]);
       // o endereço acompanha a seção (sem criar histórico): dá para copiar e mandar o link do Contato
-      history.replaceState(null, '', `#${to}`);
+      history.replaceState(history.state, '', `#${to}`);
     }
   };
 
   const machine = new StateMachine(transition);
+
+  // Histórico: abrir uma seção pela partitura cria uma entrada, para o voltar do navegador (o gesto de
+  // voltar do celular) fechar a seção em vez de sair do site. Fechar pela interface volta essa entrada,
+  // sem empilhar outra. Quem chega por um link direto (#contato) não ganha entrada: voltar sai do site.
+  const SECTION_ENTRY = { secao: true };
+  const isSectionEntry = () => (history.state as { secao?: boolean } | null)?.secao === true;
+  const navigate = (to: StateName) => {
+    if (isSection(to) && machine.current === 'menu') history.pushState(SECTION_ENTRY, '', `#${to}`);
+    else if (to === 'menu' && isSection(machine.current) && isSectionEntry()) history.back();
+    void machine.go(to);
+  };
+  window.addEventListener('popstate', () => {
+    if (machine.current === 'loading' || machine.current === 'intro' || machine.current === 'reveal') return;
+    const id = location.hash.slice(1);
+    void machine.go(isSection(id) ? id : 'menu');
+  });
   initPanels();
   setInert('.intro', true);
 
@@ -305,7 +355,7 @@ export async function startExperience(): Promise<void> {
     down = null;
     if (moved > 12 || machine.current !== 'menu') return;
     const id = score.pick(e.clientX, e.clientY, stage.camera, stage.width, stage.height);
-    if (id) void machine.go(id);
+    if (id) navigate(id);
   });
 
   document.addEventListener('click', (e) => {
@@ -318,15 +368,34 @@ export async function startExperience(): Promise<void> {
     if (nav === 'menu' || (nav && isSection(nav))) {
       e.preventDefault();
       if (machine.current === 'intro' || machine.current === 'reveal' || machine.current === 'loading') return;
-      void machine.go(nav as StateName);
+      navigate(nav as StateName);
     }
   });
+  // "Pular para o conteúdo": no 3D o conteúdo é a partitura. Da abertura, corta direto para ela
+  // (sem o pano e sem a volta) e leva o foco ao primeiro movimento.
+  document.querySelector<HTMLAnchorElement>('.skip-link')?.addEventListener('click', async (e) => {
+    e.preventDefault();
+    if (machine.current === 'intro' && !machine.isBusy) {
+      await gsap.to(veil, { opacity: 1, duration: 0.22, ease: 'power1.in' });
+      await machine.go('menu');
+      gsap.to(veil, { opacity: 0, duration: timings.reducedMotionFade, ease: 'power1.out' });
+    } else if (machine.current === 'reveal') {
+      finishReveal?.();
+      await new Promise<void>((resolve) => {
+        const settled = () => (machine.current === 'menu' && !machine.isBusy ? resolve() : requestAnimationFrame(settled));
+        settled();
+      });
+    }
+    if (machine.current === 'menu') document.querySelector<HTMLElement>('.score-nav a')?.focus({ preventScroll: true });
+    else if (isSection(machine.current)) document.querySelector<HTMLElement>('.panel.is-open .panel__title')?.focus({ preventScroll: true });
+  });
+
   document.querySelectorAll<HTMLAnchorElement>('.score-nav a').forEach((a) => {
     a.addEventListener('focus', () => { if (machine.current === 'menu') setHover(a.dataset.nav as SectionId); });
     a.addEventListener('blur', () => { if (machine.current === 'menu') setHover(null); });
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isSection(machine.current)) void machine.go('menu');
+    if (e.key === 'Escape' && isSection(machine.current)) navigate('menu');
   });
 
   // ---------- laço ----------
@@ -346,7 +415,7 @@ export async function startExperience(): Promise<void> {
   stage.onResize((w, h) => {
     rig.setViewport(w, h);
     score.setLargeType(stage.aspect < PORTRAIT_BELOW);
-    if (machine.isBusy) return;
+    if (machine.isBusy) { poseStale = true; return; }
     const s = machine.current;
     if (s === 'intro' || s === 'menu' || isSection(s)) rig.set(pose(s === 'intro' ? 'intro' : s === 'menu' ? 'menu' : s));
   });
@@ -354,7 +423,14 @@ export async function startExperience(): Promise<void> {
   // ---------- primeiro quadro e saída do carregamento ----------
   rig.set(pose('intro'));
   rig.update(0, 0);
+  // Compila também o que só aparece depois (o interior do Noturno, a foto e as partículas do Prelúdio):
+  // sem isso, cada um compilaria no primeiro uso e a viagem até a seção travaria no meio.
+  piano.revealInteriorForCompile(true);
+  materialization.prepareForCompile(stage.renderer.getPixelRatio(), keysCenter());
   await stage.renderer.compileAsync(stage.scene, stage.camera);
+  stage.renderNow(); // atrás da tela de carregamento: sobe à placa de vídeo a geometria e as texturas dessas peças
+  piano.revealInteriorForCompile(false);
+  materialization.endCompile();
   stage.renderNow();
   restProgress(1);
   stage.start();

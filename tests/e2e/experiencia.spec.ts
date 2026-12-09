@@ -7,6 +7,8 @@ test.describe('experiência 3D', () => {
   test('abertura, revelação completa e chegada à partitura', async ({ page }) => {
     const problems = collectProblems(page);
     await page.goto('./');
+    // o carregamento aparece desde o primeiro quadro (a tela não fica preta enquanto a cena chega)
+    await expect(page.locator('.loader')).toBeVisible();
     await waitForState(page, 'intro');
     await expect(page.locator('html')).toHaveClass(/is-3d/);
     await expect(page.locator('.loader')).toBeHidden();
@@ -29,6 +31,17 @@ test.describe('experiência 3D', () => {
     await page.getByRole('button', { name: 'Pular' }).click();
     await waitForState(page, 'menu', 10_000);
     expect(Date.now() - started).toBeLessThan(3000);
+  });
+
+  test('"Pular para o conteúdo" leva da abertura à partitura, com o foco no primeiro movimento', async ({ page }) => {
+    await page.goto('./');
+    await waitForState(page, 'intro');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.skip-link')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await waitForState(page, 'menu', 10_000);
+    await expect(page.locator('.score-nav a[href="#sobre"]')).toBeFocused();
+    await expect(page.locator('[data-hint-focus]')).toContainText('Prelúdio');
   });
 
   test('teclado: cada movimento abre, recebe o foco e Esc volta ao mesmo item', async ({ page }) => {
@@ -62,6 +75,29 @@ test.describe('experiência 3D', () => {
     expect(hash(page)).toBe('#partitura');
   });
 
+  test('o voltar do navegador fecha a seção e volta à partitura', async ({ page }) => {
+    const problems = collectProblems(page);
+    await page.goto('#partitura');
+    await waitForState(page, 'menu');
+    await page.evaluate(() => (document.querySelector('.score-nav a[href="#aulas"]') as HTMLElement).click());
+    await waitForState(page, 'aulas', 30_000);
+    expect(hash(page)).toBe('#aulas');
+    await page.goBack();
+    await waitForState(page, 'menu', 30_000);
+    expect(hash(page)).toBe('#partitura');
+    await expect(page.locator('.panel.is-open')).toHaveCount(0);
+    await page.goForward();
+    await waitForState(page, 'aulas', 30_000);
+    await expect(page.locator('#aulas-titulo')).toBeFocused();
+    // fechar pela interface desfaz a entrada em vez de empilhar outra
+    const entries = await page.evaluate(() => history.length);
+    await page.keyboard.press('Escape');
+    await waitForState(page, 'menu', 30_000);
+    expect(hash(page)).toBe('#partitura');
+    expect(await page.evaluate(() => history.length)).toBe(entries);
+    expect(problems).toEqual([]);
+  });
+
   test('pedidos durante a transição: vale o último, sem travar', async ({ page }) => {
     const problems = collectProblems(page);
     await page.goto('#partitura');
@@ -77,11 +113,30 @@ test.describe('experiência 3D', () => {
     // Esc no meio da ida para outra seção também precisa terminar num estado estável
     await page.locator('.panel.is-open').getByRole('button', { name: 'Voltar à partitura' }).click();
     await waitForState(page, 'menu', 30_000);
+    // Mudar de ideia no meio do caminho: a câmera volta dali, sem chegar a abrir o painel de Eventos
+    await page.evaluate(() => {
+      const w = window as unknown as { abriuPainel: boolean };
+      w.abriuPainel = false;
+      new MutationObserver(() => { if (document.querySelector('.panel.is-open')) w.abriuPainel = true; })
+        .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
     await click('eventos');
     await page.waitForTimeout(400);
+    const t0 = Date.now();
     await page.keyboard.press('Escape');
     await waitForState(page, 'menu', 40_000);
+    // esperando a chegada e o painel, a volta levava ~4,5 s; mudando o rumo, é só o caminho (~2 s)
+    expect(Date.now() - t0).toBeLessThan(3_500);
+    expect(await page.evaluate(() => (window as unknown as { abriuPainel: boolean }).abriuPainel)).toBe(false);
     await expect(page.locator('.panel.is-open')).toHaveCount(0);
+    // No Sobre: sair no meio da materialização e voltar logo em seguida abre a seção normalmente
+    await click('sobre');
+    await page.waitForTimeout(3_000);
+    await page.keyboard.press('Escape');
+    await waitForState(page, 'menu', 10_000);
+    await click('sobre');
+    await waitForState(page, 'sobre', 20_000);
+    await expect(page.locator('#sobre-titulo')).toBeFocused();
     expect(problems).toEqual([]);
   });
 });

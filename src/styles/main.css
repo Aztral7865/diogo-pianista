@@ -11,7 +11,7 @@
   --c-line-strong: rgb(236 228 211 / 0.28);
   --c-ivory: #ece4d3;
   --c-text: #d6ccba;
-  --c-stone: #a0968a;
+  --c-stone: #a79d91;
   --c-brass: #b79a62;
   --c-brass-hi: #d6bd88;
   --c-error: #e3a08f;
@@ -50,8 +50,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 input, textarea { caret-color: var(--c-brass-hi); }
 * { scrollbar-width: thin; scrollbar-color: rgb(183 154 98 / 0.55) transparent; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: rgb(183 154 98 / 0.45); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
-:focus { outline: none; }
+::-webkit-scrollbar-thumb { background: rgb(183 154 98 / 0.45); border-radius: 0; border: 2px solid transparent; background-clip: padding-box; }
 :focus-visible { outline: 2px solid var(--c-brass-hi); outline-offset: 3px; }
 
 .sr-only {
@@ -75,8 +74,8 @@ input, textarea { caret-color: var(--c-brass-hi); }
   font-family: var(--f-ui); font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; line-height: 1.2;
 }
 
-/* Títulos que recebem foco por script (tabindex=-1) não são controles: sem anel de foco. */
-[tabindex='-1']:focus { outline: none; }
+/* O anel de foco segue :focus-visible (como a folha do próprio navegador): aparece para quem navega
+   pelo teclado, inclusive nos títulos que recebem o foco por script, e não aparece no clique ou no toque. */
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -110,7 +109,7 @@ html:not([data-state='loading']) .loader { opacity: 0; visibility: hidden; point
   position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;
 }
 .stage-veil { position: fixed; inset: 0; z-index: 5; background: var(--c-stage); opacity: 0; pointer-events: none; }
-.is-3d .static-hero { display: none; }
+.is-3d .intro__photo { display: none; }
 
 /* masthead */
 .masthead {
@@ -149,8 +148,9 @@ html:not([data-state='loading']) .loader { opacity: 0; visibility: hidden; point
 .intro__quote { display: grid; gap: var(--s-2); margin-top: var(--s-2); }
 .intro__quote p { font-style: italic; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem); line-height: 1.45; color: var(--c-text); text-wrap: balance; }
 .intro__quote figcaption { font: 500 0.75rem/1 var(--f-ui); letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-brass); }
-.intro__go { margin-top: var(--s-4); min-width: 12rem; }
+.intro__go, .intro__cta { margin-top: var(--s-4); min-width: 12rem; }
 .is-static .intro__go, html:not(.is-3d) .intro__go { display: none; }
+.is-3d .intro__cta { display: none; }
 
 /* skip reveal */
 .skip-reveal {
@@ -169,7 +169,8 @@ html:not([data-state='loading']) .loader { opacity: 0; visibility: hidden; point
 }
 .score-nav__list a:focus-visible {
   position: fixed; left: 50%; bottom: calc(var(--s-8) + var(--safe-b)); transform: translateX(-50%);
-  width: auto; height: auto; clip: auto; overflow: visible; outline: none;
+  width: max-content; max-width: calc(100vw - 32px); height: auto; clip: auto; overflow: visible; outline: none;
+  white-space: normal; text-align: center; text-wrap: balance;
   padding: var(--s-3) var(--s-5); background: var(--c-panel); border: 1px solid var(--c-brass);
   color: var(--c-ivory); font: 400 1.125rem/1.2 var(--f-display); text-decoration: none;
 }
@@ -196,7 +197,9 @@ html:not(.is-3d) .score-nav { display: none; }
 .panel__sub { display: block; margin-top: var(--s-4); color: var(--c-stone); }
 .panel__title::after { content: ''; display: block; width: 56px; height: 1px; margin-top: var(--s-5); background: var(--c-brass); }
 .lede { font-style: italic; font-size: 1.375rem; line-height: 1.4; color: var(--c-ivory); text-wrap: pretty; }
-.prose { display: grid; gap: var(--s-4); max-width: 62ch; }
+.prose { display: grid; gap: var(--s-4); max-width: 52ch; }
+/* a Jost é estreita: 1ch (o "0") vale ~1,4 letra média, então 52ch dá ~75 caracteres por linha */
+.service p, .faq p, .form__note, .colophon p { max-width: 52ch; }
 .prose p, .service p, .faq p { text-wrap: pretty; }
 
 .facts { display: grid; border-top: 1px solid var(--c-line); }
@@ -239,7 +242,8 @@ html:not(.is-3d) .score-nav { display: none; }
 .channels a, .channels li { display: grid; grid-template-columns: 7.5rem 1fr; align-items: baseline; gap: var(--s-4); padding: var(--s-4) 0; text-decoration: none; }
 .channels li:has(a) { display: block; padding: 0; }
 .channels__label { color: var(--c-brass); }
-.channels__value { font-size: 1.5rem; color: var(--c-ivory); overflow-wrap: break-word; }
+.channels__value { min-width: 0; font-size: 1.5rem; color: var(--c-ivory); overflow-wrap: anywhere; }
+.nowrap { white-space: nowrap; }
 .panel__scroll { container-type: inline-size; }
 @container (max-width: 20rem) {
   .facts > div, .channels a, .channels li { grid-template-columns: 1fr; gap: var(--s-1); }
@@ -265,7 +269,7 @@ html:not(.is-3d) .score-nav { display: none; }
 .field [aria-invalid='true'] { border-color: var(--c-error); }
 .field__error { color: var(--c-error); font-size: 0.875rem; min-height: 0; }
 .field__error:empty { display: none; }
-.field--trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.field__hint { color: var(--c-stone); font-size: 0.875rem; }
 .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
 .form__status { color: var(--c-ivory); font-size: 0.9375rem; }
 .form__status a { color: var(--c-brass-hi); }
@@ -293,16 +297,15 @@ html:not(.is-3d) .score-nav { display: none; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 760px) {
-  .masthead { --mast-x: var(--s-4); --mast-y: var(--s-4); }
+  .masthead { --mast-x: var(--s-5); --mast-y: var(--s-4); }
   .wordmark { font-size: 1.1875rem; }
-  .masthead__cta span { display: none; }
-  .masthead__cta { width: 44px; padding: 0; justify-content: center; }
+  .masthead__cta { padding: 0 var(--s-3); }
   .panel__title { font-size: 2.375rem; }
   .channels a, .channels li { grid-template-columns: 6rem 1fr; }
   .facts > div { grid-template-columns: 7rem 1fr; }
   .channels__value { font-size: 1.25rem; }
   .skip-reveal { right: var(--s-4); bottom: calc(var(--s-4) + var(--safe-b)); }
-  .field input, .field select, .field textarea { font-size: 16px; }
+  .field input, .field select, .field textarea { font-size: 1rem; }
 }
 
 /* ---------- Static page (no WebGL2, no JS, or ?estatico) ---------- */
@@ -310,24 +313,40 @@ html:not(.is-3d) body { overflow: auto; }
 html:not(.is-3d) #palco, html:not(.is-3d) .stage-veil, html:not(.is-3d) .skip-reveal { display: none; }
 html:not(.is-3d) .loader { display: none; }
 html:not(.is-3d) .masthead { position: absolute; }
-html:not(.is-3d) .static-hero { position: relative; height: min(92vh, 900px); overflow: hidden; }
-html:not(.is-3d) .static-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.85; }
-html:not(.is-3d) .static-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--c-stage) 4%, rgb(15 13 11 / 0.15) 55%, rgb(15 13 11 / 0.6)); }
+/* A abertura é a capa: uma tela inteira, a foto do estúdio como fundo e o texto assentado embaixo.
+   O respiro de cima deixa o texto abaixo do cabeçalho quando a tela é baixa e a seção cresce. */
 html:not(.is-3d) .intro {
-  position: absolute; z-index: 2; top: min(92vh, 900px); left: 50%; transform: translate(-50%, -100%);
-  width: min(44rem, calc(100vw - 48px)); padding-bottom: var(--s-8);
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-4);
+  position: relative; isolation: isolate; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; gap: var(--s-4);
+  padding: calc(var(--s-9) + var(--s-7)) var(--s-5) var(--s-8);
 }
+html:not(.is-3d) .intro > :not(.intro__photo) { max-width: 44rem; }
+html:not(.is-3d) .intro__photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+html:not(.is-3d) .intro__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.85; }
+html:not(.is-3d) .intro__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--c-stage) 4%, rgb(15 13 11 / 0.15) 55%, rgb(15 13 11 / 0.6)); }
 html:not(.is-3d) main { display: block; }
 html:not(.is-3d) .panel { max-width: 46rem; margin: 0 auto; padding: var(--s-9) var(--s-5) 0; }
 html:not(.is-3d) .panel + .panel { border-top: 1px solid var(--c-line); margin-top: var(--s-9); }
-html:not(.is-3d) .panel__scroll { padding: 0; gap: var(--s-6); display: flex; flex-direction: column; }
+html:not(.is-3d) .panel__scroll { height: auto; overflow: visible; padding: 0; gap: var(--s-6); display: flex; flex-direction: column; }
 html:not(.is-3d) [data-nav='menu'] { display: none; }
 html:not(.is-3d) .colophon { margin-bottom: var(--s-8); }
+.colophon a { transition: color var(--dur-2) var(--ease-out); }
+@media (hover: hover) { .colophon a:hover, .colophon summary:hover { color: var(--c-ivory); } }
+/* Os créditos de licença ficam numa linha; abertos, mostram autor, obra e licença de cada peça. */
+.colophon summary {
+  width: fit-content; padding-block: var(--s-1); cursor: pointer; list-style: none;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+  transition: color var(--dur-2) var(--ease-out);
+}
+.colophon summary::-webkit-details-marker { display: none; }
+.colophon__credits[open] summary { margin-bottom: var(--s-1); }
 
 @media (prefers-reduced-motion: reduce) {
-  /* 0s, não 1ms: com transition-property padrão (all), 1ms faria todo elemento animar o que herda,
-     e um título que herda visibility: hidden por 1 quadro não recebe o foco */
-  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
-  .is-3d .panel { transform: none; }
+  /* Sem deslocamentos: painéis e cabeçalho só esmaecem, e cor e borda continuam respondendo.
+     A câmera troca de lugar por corte com véu (experience.ts). Nada de transição global de 1ms:
+     com transition-property padrão (all), ela faria até a visibilidade herdada animar e o título
+     do painel não receberia o foco no primeiro quadro. */
+  .is-3d .panel, .is-3d .masthead, .btn:active { transform: none; }
+  .is-3d .panel { transition: opacity var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-3); }
+  .faq summary::before, .faq summary::after, .skip-link, .loader__bar { transition: none; }
 }

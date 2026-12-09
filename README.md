@@ -54,6 +54,7 @@ A cena precisa de GPU. No Windows os testes usam o ANGLE com Direct3D 11 (`playw
 | `?sobre=feixe` | Alternativa da materialização do Diogo: um feixe de luz em vez de partículas. |
 | `?debug=calib` | Calibra a foto do Diogo com a cena e exporta `camera-poses.json`. |
 | `?debug=cam` | Ajusta as poses de câmera e a tampa, com exportação. |
+| `?dados=pior` | Só no `npm run dev`: troca textos e formulário pelo pior caso realista (nome e e-mail longos, @ comprido, pergunta maior) para ver o que quebra; o interruptor Demo / Pior caso fica no pé da tela. Não entra no build. |
 
 ## Onde mexer
 

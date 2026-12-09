@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="is-booting">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -62,12 +62,14 @@
   <script>
     // Antes do primeiro desenho: decide entre a experiência 3D e a página estática.
     (function () {
-      var c = document.createElement('canvas');
-      var gl = null;
-      try { gl = c.getContext('webgl2'); } catch (e) { gl = null; }
       var q = new URLSearchParams(location.search);
-      if (!gl || q.has('estatico')) document.documentElement.classList.add('is-static');
-      else document.documentElement.classList.add('is-3d');
+      var gl = null;
+      if (!q.has('estatico')) {
+        try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) { gl = null; }
+      }
+      var html = document.documentElement;
+      if (!gl || q.has('estatico')) html.classList.add('is-static');
+      else { html.classList.add('is-3d'); html.dataset.state = 'loading'; } // mostra o carregamento desde o primeiro quadro
     })();
   </script>
   <script type="module" src="/src/main.ts"></script>
@@ -93,6 +95,11 @@
   </header>
 
   <section id="abertura" class="intro" aria-labelledby="abertura-titulo">
+    <picture class="intro__photo" aria-hidden="true">
+      <source type="image/avif" srcset="/img/diogo-estudio-640.avif 640w, /img/diogo-estudio-1024.avif 1024w, /img/diogo-estudio-1600.avif 1600w" sizes="(orientation: portrait) 178vh, 100vw">
+      <source type="image/webp" srcset="/img/diogo-estudio-640.webp 640w, /img/diogo-estudio-1024.webp 1024w, /img/diogo-estudio-1600.webp 1600w" sizes="(orientation: portrait) 178vh, 100vw">
+      <img src="/img/diogo-estudio-1024.jpg" alt="" width="1600" height="900" fetchpriority="high">
+    </picture>
     <h1 id="abertura-titulo" class="intro__title">Diogo Pianista</h1>
     <p class="intro__role">Aulas de piano e teoria · Casamentos e eventos · Criciúma (SC)</p>
     <figure class="intro__quote">
@@ -100,6 +107,7 @@
       <figcaption>Frédéric Chopin</figcaption>
     </figure>
     <button type="button" class="btn btn--primary intro__go" data-action="reveal">Ver o site</button>
+    <a class="btn btn--primary intro__cta" href="https://wa.me/5548992183310?text=Ol%C3%A1%2C%20Diogo!%20Vim%20pelo%20site%20e%20quero%20conversar%20com%20voc%C3%AA." target="_blank" rel="noopener">Conversar no WhatsApp</a>
   </section>
 
   <button type="button" class="skip-reveal" data-action="skip-reveal" hidden>Pular</button>
@@ -115,15 +123,7 @@
   </nav>
 
   <main id="conteudo" tabindex="-1">
-    <section class="static-hero" aria-hidden="true">
-      <picture>
-        <source type="image/avif" srcset="/img/diogo-estudio-640.avif 640w, /img/diogo-estudio-1024.avif 1024w, /img/diogo-estudio-1600.avif 1600w" sizes="100vw">
-        <source type="image/webp" srcset="/img/diogo-estudio-640.webp 640w, /img/diogo-estudio-1024.webp 1024w, /img/diogo-estudio-1600.webp 1600w" sizes="100vw">
-        <img src="/img/diogo-estudio-1024.jpg" alt="" width="1600" height="900" fetchpriority="high">
-      </picture>
-    </section>
-
-    <article id="sobre" class="panel" data-section="sobre" aria-labelledby="sobre-titulo">
+    <section id="sobre" class="panel" data-section="sobre" aria-labelledby="sobre-titulo">
       <div class="panel__scroll">
         <h2 id="sobre-titulo" class="panel__title"><span class="num">I.</span> Prelúdio <span class="panel__sub">Sobre mim</span></h2>
         <div class="prose">
@@ -139,8 +139,8 @@
         </dl>
         <figure class="plate">
           <picture>
-            <source type="image/avif" srcset="/img/diogo-orquestra-640.avif 640w, /img/diogo-orquestra-1024.avif 1024w" sizes="(min-width: 900px) 440px, 100vw">
-            <source type="image/webp" srcset="/img/diogo-orquestra-640.webp 640w, /img/diogo-orquestra-1024.webp 1024w" sizes="(min-width: 900px) 440px, 100vw">
+            <source type="image/avif" srcset="/img/diogo-orquestra-640.avif 640w, /img/diogo-orquestra-1024.avif 1024w, /img/diogo-orquestra-1600.avif 1600w" sizes="(min-width: 768px) 43rem, calc(100vw - 48px)">
+            <source type="image/webp" srcset="/img/diogo-orquestra-640.webp 640w, /img/diogo-orquestra-1024.webp 1024w, /img/diogo-orquestra-1600.webp 1600w" sizes="(min-width: 768px) 43rem, calc(100vw - 48px)">
             <img src="/img/diogo-orquestra-640.jpg" alt="Diogo, de terno escuro, de pé diante de uma orquestra, com a partitura aberta à frente." width="640" height="480" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -149,9 +149,9 @@
           <button type="button" class="btn btn--quiet" data-nav="menu">Voltar à partitura</button>
         </div>
       </div>
-    </article>
+    </section>
 
-    <article id="aulas" class="panel" data-section="aulas" aria-labelledby="aulas-titulo">
+    <section id="aulas" class="panel" data-section="aulas" aria-labelledby="aulas-titulo">
       <div class="panel__scroll">
         <h2 id="aulas-titulo" class="panel__title"><span class="num">II.</span> Estudos <span class="panel__sub">Aulas de piano e teoria musical</span></h2>
         <p class="lede">Aulas para iniciantes e avançados, em Criciúma (SC).</p>
@@ -166,8 +166,8 @@
         </section>
         <figure class="plate">
           <picture>
-            <source type="image/avif" srcset="/img/maos-teclado-640.avif 640w, /img/maos-teclado-1024.avif 1024w" sizes="(min-width: 900px) 440px, 100vw">
-            <source type="image/webp" srcset="/img/maos-teclado-640.webp 640w, /img/maos-teclado-1024.webp 1024w" sizes="(min-width: 900px) 440px, 100vw">
+            <source type="image/avif" srcset="/img/maos-teclado-640.avif 640w, /img/maos-teclado-1024.avif 1024w" sizes="(min-width: 768px) 43rem, calc(100vw - 48px)">
+            <source type="image/webp" srcset="/img/maos-teclado-640.webp 640w, /img/maos-teclado-1024.webp 1024w" sizes="(min-width: 768px) 43rem, calc(100vw - 48px)">
             <img src="/img/maos-teclado-640.jpg" alt="Mãos sobre o teclado durante uma aula, vistas por cima do ombro." width="640" height="725" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -182,9 +182,9 @@
           <button type="button" class="btn btn--quiet" data-nav="menu">Voltar à partitura</button>
         </div>
       </div>
-    </article>
+    </section>
 
-    <article id="eventos" class="panel" data-section="eventos" aria-labelledby="eventos-titulo">
+    <section id="eventos" class="panel" data-section="eventos" aria-labelledby="eventos-titulo">
       <div class="panel__scroll">
         <h2 id="eventos-titulo" class="panel__title"><span class="num">III.</span> Noturno <span class="panel__sub">Casamentos e eventos</span></h2>
         <p class="lede">A música é a alma da celebração.</p>
@@ -198,15 +198,15 @@
         <div class="plates">
           <figure class="plate">
             <picture>
-              <source type="image/avif" srcset="/img/diogo-casamento-640.avif 640w, /img/diogo-casamento-1024.avif 1024w" sizes="(min-width: 900px) 215px, 50vw">
-              <source type="image/webp" srcset="/img/diogo-casamento-640.webp 640w, /img/diogo-casamento-1024.webp 1024w" sizes="(min-width: 900px) 215px, 50vw">
+              <source type="image/avif" srcset="/img/diogo-casamento-640.avif 640w, /img/diogo-casamento-1024.avif 1024w" sizes="(min-width: 768px) 21rem, calc(50vw - 32px)">
+              <source type="image/webp" srcset="/img/diogo-casamento-640.webp 640w, /img/diogo-casamento-1024.webp 1024w" sizes="(min-width: 768px) 21rem, calc(50vw - 32px)">
               <img src="/img/diogo-casamento-640.jpg" alt="Diogo tocando um piano branco ao ar livre, num casamento decorado com flores." width="640" height="1138" loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="plate">
             <picture>
-              <source type="image/avif" srcset="/img/diogo-palco-640.avif 640w, /img/diogo-palco-1024.avif 1024w" sizes="(min-width: 900px) 215px, 50vw">
-              <source type="image/webp" srcset="/img/diogo-palco-640.webp 640w, /img/diogo-palco-1024.webp 1024w" sizes="(min-width: 900px) 215px, 50vw">
+              <source type="image/avif" srcset="/img/diogo-palco-640.avif 640w, /img/diogo-palco-1024.avif 1024w, /img/diogo-palco-1600.avif 1600w" sizes="(min-width: 768px) 42rem, calc(100vw - 64px)">
+              <source type="image/webp" srcset="/img/diogo-palco-640.webp 640w, /img/diogo-palco-1024.webp 1024w, /img/diogo-palco-1600.webp 1600w" sizes="(min-width: 768px) 42rem, calc(100vw - 64px)">
               <img src="/img/diogo-palco-640.jpg" alt="Diogo ao piano de cauda preto, num palco com luz de evento." width="640" height="425" loading="lazy" decoding="async">
             </picture>
           </figure>
@@ -221,20 +221,20 @@
           <button type="button" class="btn btn--quiet" data-nav="menu">Voltar à partitura</button>
         </div>
       </div>
-    </article>
+    </section>
 
-    <article id="contato" class="panel" data-section="contato" aria-labelledby="contato-titulo">
+    <section id="contato" class="panel" data-section="contato" aria-labelledby="contato-titulo">
       <div class="panel__scroll">
         <h2 id="contato-titulo" class="panel__title"><span class="num">IV.</span> Coda <span class="panel__sub">Contato</span></h2>
         <p class="lede">Conte o que você procura: uma aula, a música do seu casamento ou de um evento.</p>
         <ul class="channels">
-          <li><a href="https://wa.me/5548992183310" target="_blank" rel="noopener"><span class="channels__label">WhatsApp</span><span class="channels__value">(48) 99218-3310</span></a></li>
+          <li><a href="https://wa.me/5548992183310" target="_blank" rel="noopener"><span class="channels__label">WhatsApp</span><span class="channels__value">(48) <span class="nowrap">99218-3310</span></span></a></li>
           <li><a href="https://www.instagram.com/diogopiano__/" target="_blank" rel="noopener"><span class="channels__label">Instagram</span><span class="channels__value">@diogopiano__</span></a></li>
           <li><span class="channels__label">Onde</span><span class="channels__value">Criciúma (SC) e região</span></li>
         </ul>
 
         <form class="form" id="form-contato" novalidate>
-          <h3 class="form__title">Escreva sua mensagem</h3>
+          <h3 class="form__title">Mensagem pelo WhatsApp</h3>
           <p class="form__note" id="form-nota">Ao enviar, o WhatsApp abre com a sua mensagem pronta para o Diogo.</p>
           <div class="field">
             <label for="f-nome">Nome</label>
@@ -260,12 +260,9 @@
           </div>
           <div class="field">
             <label for="f-mensagem">Mensagem</label>
-            <textarea id="f-mensagem" name="mensagem" rows="4" required maxlength="1200" aria-describedby="f-mensagem-erro"></textarea>
+            <textarea id="f-mensagem" name="mensagem" rows="4" required maxlength="1200" aria-describedby="f-mensagem-erro f-mensagem-conta"></textarea>
             <p class="field__error" id="f-mensagem-erro" data-error-for="mensagem"></p>
-          </div>
-          <div class="field field--trap" aria-hidden="true">
-            <label for="f-site">Deixe este campo em branco</label>
-            <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+            <p class="field__hint" id="f-mensagem-conta" hidden></p>
           </div>
           <div class="form__actions">
             <button type="submit" class="btn btn--primary">Enviar pelo WhatsApp</button>
@@ -279,10 +276,13 @@
 
         <footer class="colophon">
           <p>© 2026 Diogo Pianista. Fotos do acervo do Diogo.</p>
-          <p>Piano 3D baseado em “grand piano”, de local.yany (Sketchfab), licença CC BY 4.0, adaptado. Trechos de Chopin gravados a partir do Mutopia Project (domínio público; Noturno op. 9 nº 2 por Renato Biolcati Rinaldi, CC BY-SA 3.0).</p>
+          <details class="colophon__credits">
+            <summary>Créditos do piano 3D e das partituras</summary>
+            <p>Piano 3D: <a href="https://sketchfab.com/3d-models/grand-piano-911d564fa49947c78d9944575b2e1cd4">“grand piano”</a>, de local.yany, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adaptado. Trechos de Chopin: <a href="https://www.mutopiaproject.org">Mutopia Project</a>; os do Noturno op. 9 nº 2, de Renato Biolcati Rinaldi, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+          </details>
         </footer>
       </div>
-    </article>
+    </section>
   </main>
 
   <div class="sr-only" role="status" aria-live="polite" data-announcer></div>

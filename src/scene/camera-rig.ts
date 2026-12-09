@@ -16,6 +16,10 @@ export class CameraRig {
   private parallax = new Vector2();
   private parallaxGoal = new Vector2();
   private tween: gsap.core.Tween | null = null;
+  // Velocidade da pose (unidades por segundo), medida quadro a quadro: uma viagem que interrompe outra
+  // sai com ela, em vez de parar e arrancar de novo.
+  private readonly velocity = { position: new Vector3(), target: new Vector3() };
+  private readonly previous = { position: new Vector3(), target: new Vector3(), valid: false };
   private right = new Vector3();
   private up = new Vector3();
   private forward = new Vector3();
@@ -31,6 +35,9 @@ export class CameraRig {
     this.live.fov = p.fov;
     this.live.shift = p.shift;
     this.live.shiftY = p.shiftY;
+    this.previous.valid = false;
+    this.velocity.position.set(0, 0, 0);
+    this.velocity.target.set(0, 0, 0);
   }
 
   kill(): void { this.tween?.kill(); this.tween = null; }
@@ -40,16 +47,26 @@ export class CameraRig {
    * e o alvo chega um pouco antes da posição, como um operador de grua.
    */
   moveTo(p: LivePose, duration: number, ease = 'power2.inOut', lift = 0.18): Promise<void> {
+    // Interrompendo outra viagem, a curva sai na direção e na velocidade que a câmera já tem e desacelera
+    // até a pose. Com power2.out (derivada 2 no início), o ponto de controle fica a v·duração/4.
+    const carry = this.tween !== null && this.velocity.position.lengthSq() > 1e-6;
     this.kill();
     const from: LivePose = { position: this.live.position.clone(), target: this.live.target.clone(), fov: this.live.fov, shift: this.live.shift, shiftY: this.live.shiftY };
     const distance = from.position.distanceTo(p.position);
-    const control = from.position.clone().lerp(p.position, 0.5);
-    control.y += distance * lift;
+    let control: Vector3;
+    let targetControl: Vector3 | null = null;
+    if (carry) {
+      control = from.position.clone().addScaledVector(this.velocity.position, duration / 4);
+      targetControl = from.target.clone().addScaledVector(this.velocity.target, duration / 4);
+    } else {
+      control = from.position.clone().lerp(p.position, 0.5);
+      control.y += distance * lift;
+    }
     const proxy = { t: 0 };
     return new Promise((resolve) => {
       if (duration <= 0) { this.set(p); resolve(); return; }
       this.tween = gsap.to(proxy, {
-        t: 1, duration, ease,
+        t: 1, duration, ease: carry ? 'power2.out' : ease,
         onUpdate: () => {
           const t = proxy.t;
           const a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
@@ -58,8 +75,18 @@ export class CameraRig {
             a * from.position.y + b * control.y + c * p.position.y,
             a * from.position.z + b * control.z + c * p.position.z,
           );
-          const tt = Math.min(1, t * 1.12);
-          this.live.target.lerpVectors(from.target, p.target, tt);
+          if (targetControl) {
+            // o mesmo arco por cima do piano, com inclinação zero no começo para não quebrar a velocidade
+            this.live.position.y += 0.5 * distance * lift * Math.sin(Math.PI * t) ** 2;
+            this.live.target.set(
+              a * from.target.x + b * targetControl.x + c * p.target.x,
+              a * from.target.y + b * targetControl.y + c * p.target.y,
+              a * from.target.z + b * targetControl.z + c * p.target.z,
+            );
+          } else {
+            const tt = Math.min(1, t * 1.12);
+            this.live.target.lerpVectors(from.target, p.target, tt);
+          }
           this.live.fov = MathUtils.lerp(from.fov, p.fov, t);
           this.live.shift = MathUtils.lerp(from.shift, p.shift, t);
           this.live.shiftY = MathUtils.lerp(from.shiftY, p.shiftY, t);
@@ -77,6 +104,15 @@ export class CameraRig {
   setViewport(width: number, height: number): void { this.viewW = width; this.viewH = height; }
 
   update(dt: number, elapsed: number): void {
+    if (dt > 0) {
+      if (this.previous.valid) {
+        this.velocity.position.subVectors(this.live.position, this.previous.position).divideScalar(dt);
+        this.velocity.target.subVectors(this.live.target, this.previous.target).divideScalar(dt);
+      }
+      this.previous.position.copy(this.live.position);
+      this.previous.target.copy(this.live.target);
+      this.previous.valid = true;
+    }
     this.parallax.lerp(this.parallaxGoal, 1 - Math.exp(-dt * 2.5));
     const cam = this.camera;
     cam.position.copy(this.live.position);

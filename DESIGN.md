@@ -7,7 +7,7 @@ colors:
   raised-black: "#1d1916"
   ivory: "#ece4d3"
   warm-text: "#d6ccba"
-  stone: "#a0968a"
+  stone: "#a79d91"
   brass: "#b79a62"
   brass-light: "#d6bd88"
   error-rose: "#e3a08f"
@@ -53,6 +53,58 @@ typography:
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.18em"
+  loader:
+    fontFamily: "Bodoni Moda Variable, Bodoni Moda, serif"
+    fontSize: "clamp(2.5rem, 2rem + 2vw, 3.5rem)"
+    fontWeight: 400
+    letterSpacing: "0.01em"
+    fontVariation: "'opsz' 96"
+  headline-compact:
+    fontFamily: "Bodoni Moda Variable, Bodoni Moda, serif"
+    fontSize: "2.375rem"
+    fontWeight: 400
+    lineHeight: 1
+    fontVariation: "'opsz' 72"
+  quote:
+    fontFamily: "Bodoni Moda Variable, Bodoni Moda, serif"
+    fontSize: "clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem)"
+    fontWeight: 400
+    lineHeight: 1.45
+  value:
+    fontFamily: "Bodoni Moda Variable, Bodoni Moda, serif"
+    fontSize: "1.5rem"
+    fontWeight: 400
+  value-compact:
+    fontFamily: "Bodoni Moda Variable, Bodoni Moda, serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+  wordmark:
+    fontFamily: "Bodoni Moda Variable, Bodoni Moda, serif"
+    fontSize: "1.375rem"
+    fontWeight: 500
+    fontVariation: "'opsz' 28"
+  wordmark-compact:
+    fontFamily: "Bodoni Moda Variable, Bodoni Moda, serif"
+    fontSize: "1.1875rem"
+    fontWeight: 500
+    fontVariation: "'opsz' 28"
+  input:
+    fontFamily: "Jost Variable, Jost, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+  small:
+    fontFamily: "Jost Variable, Jost, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+  error:
+    fontFamily: "Jost Variable, Jost, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+  fine:
+    fontFamily: "Jost Variable, Jost, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.55
 rounded:
   none: "0px"
 spacing:
@@ -144,7 +196,7 @@ Uma paleta de sala de concerto à noite: três pretos quentes em camadas, dois t
 - **Preto elevado** (`raised-black`): fundo dos campos do formulário e das molduras de foto enquanto a imagem carrega.
 - **Marfim** (`ivory`): títulos, valores (telefone, Instagram), texto dos botões e a frase de destaque de cada seção.
 - **Marfim de leitura** (`warm-text`): corpo de texto, um passo abaixo do marfim para não ofuscar no escuro.
-- **Pedra** (`stone`): subtítulos, rótulos dos campos, botão discreto e o "Pianista" em itálico da marca. Contraste de ≈ 6,5:1 sobre o painel.
+- **Pedra** (`stone`): subtítulos, rótulos dos campos, botão discreto e o "Pianista" em itálico da marca. Contraste de ≈ 7:1 sobre o painel e ≈ 7,3:1 sobre o palco (AAA para texto).
 - **Filete** e **filete forte** (`hairline`, `hairline-strong`): divisórias de listas e bordas de campos e do botão do cabeçalho.
 
 ### Tertiary
@@ -168,10 +220,20 @@ Uma paleta de sala de concerto à noite: três pretos quentes em camadas, dois t
 ### Hierarchy
 - **Display** (400, `clamp(3rem, 2.2rem + 4vw, 5.5rem)`, 0.95, tamanho óptico 96): só o nome "Diogo Pianista" na abertura e na página estática.
 - **Headline** (400, `clamp(2.5rem, 2rem + 1.8vw, 3.625rem)`, 1, tamanho óptico 72): título de cada painel, precedido do numeral romano em itálico latão a 0,62 em.
-- **Title** (400, 1.625rem, 1.15, tamanho óptico 36): subtítulos dentro do painel ("Aulas de instrumento…", "Perguntas sobre as aulas", "Escreva sua mensagem").
+- **Title** (400, 1.625rem, 1.15, tamanho óptico 36): subtítulos dentro do painel ("Aulas de instrumento…", "Perguntas sobre as aulas", "Mensagem pelo WhatsApp").
 - **Lede** (400 itálico, 1.375rem, 1.4): a frase de abertura de cada seção, em marfim.
-- **Body** (Jost 400, 1.0625rem, 1.65): textos corridos, com até 62 caracteres por linha.
+- **Body** (Jost 400, 1.0625rem, 1.65): textos corridos, em colunas de 52ch (cerca de 75 caracteres por linha, porque a Jost é estreita).
 - **Label** (Jost 500, 0.75rem, espaçamento 0.18em, maiúsculas): subtítulos de seção, rótulos de dados e campos, botões e a dica sob a partitura.
+- **Passos de apoio:**
+  - **Loader:** o nome na tela de carregamento.
+  - **Quote:** a frase de Chopin, em itálico.
+  - **Value:** telefone, Instagram e região no Contato. Em telas compactas vira **Value compact**.
+  - **Wordmark:** a marca no cabeçalho. Em telas compactas vira **Wordmark compact**.
+  - **Headline compact:** o título do painel no celular.
+  - **Input:** texto dos campos. É 1rem em toda tela, para o iPhone não ampliar a página.
+  - **Small:** notas e status do formulário.
+  - **Error:** mensagens de erro.
+  - **Fine:** rodapé de créditos.
 
 ### Named Rules
 **A Regra do Tamanho Óptico.** Cada uso da Bodoni declara o seu tamanho óptico: 96 na abertura, 72 nos títulos, 36 nos subtítulos e 28 na marca. A mesma letra nunca é só ampliada.

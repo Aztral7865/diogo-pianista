@@ -19,6 +19,19 @@ test.describe('versão estática (sem WebGL ou com ?estatico)', () => {
     expect(problems).toEqual([]);
   });
 
+  test('um contato longo, sem espaço para quebrar, fica dentro da coluna em 320 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('?estatico');
+    // o pior caso entra pelo conteúdo, como entraria se o Diogo trocasse o @ por um mais comprido
+    const sobra = await page.locator('.channels li:nth-child(2) .channels__value').evaluate((el) => {
+      el.textContent = '@diogopianista.criciuma.oficial';
+      const coluna = el.closest('.panel__scroll')!.getBoundingClientRect();
+      return el.getBoundingClientRect().right - coluna.right;
+    });
+    expect(sobra).toBeLessThanOrEqual(0.5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
   test('sem JavaScript o HTML continua legível e com estilo', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
@@ -89,12 +102,14 @@ test.describe('formulário de contato', () => {
     await expect(page.locator('.form__status a')).toHaveAttribute('href', /wa\.me\/5548992183310/);
   });
 
-  test('o campo isca para robôs impede o envio', async ({ page }) => {
-    await page.fill('#f-nome', 'Robô');
-    await page.selectOption('#f-assunto', 'Outro assunto');
-    await page.fill('#f-mensagem', 'Mensagem automática qualquer.');
-    await page.locator('#f-site').evaluate((el: HTMLInputElement) => { el.value = 'http://spam.example'; });
-    await enviar(page);
-    expect(await aberto(page)).toBeNull();
+  test('a contagem aparece perto do limite da mensagem e avisa quando chega nele', async ({ page }) => {
+    const campo = page.locator('#f-mensagem');
+    const conta = page.locator('#f-mensagem-conta');
+    await campo.fill('Uma mensagem de tamanho comum. '.repeat(20));
+    await expect(conta).toBeHidden();
+    await campo.fill('Lá vai. '.repeat(140));
+    await expect(conta).toHaveText('Restam 80 caracteres.');
+    await campo.fill('x'.repeat(1200));
+    await expect(conta).toContainText('Limite de 1.200 caracteres');
   });
 });

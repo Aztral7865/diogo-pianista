@@ -2,6 +2,9 @@
 // Não há backend nem chave no front-end. Um adaptador para Formspree fica em PENDENCIAS.md.
 
 const WHATSAPP = '5548992183310';
+/** A contagem da mensagem só aparece quando faltam estes caracteres (o limite está no maxlength do HTML). */
+const COUNT_FROM = 150;
+const number = new Intl.NumberFormat('pt-BR');
 
 type Field = 'nome' | 'email' | 'assunto' | 'mensagem';
 
@@ -51,6 +54,21 @@ export function setupContactForm(): void {
     f.el.addEventListener('input', () => { if (f.el.getAttribute('aria-invalid')) check(f); });
   });
 
+  // Perto do limite, a contagem aparece; no limite, avisa que o resto não entrou (o navegador corta
+  // em silêncio o que passa do maxlength, inclusive num texto colado).
+  const message = form.elements.namedItem('mensagem') as HTMLTextAreaElement;
+  const counter = form.querySelector<HTMLElement>('#f-mensagem-conta');
+  const updateCount = (): void => {
+    if (!counter || message.maxLength < 0) return;
+    const left = message.maxLength - message.value.length;
+    counter.hidden = left > COUNT_FROM;
+    counter.textContent = left <= 0
+      ? `Limite de ${number.format(message.maxLength)} caracteres: o que passar disso fica de fora da mensagem.`
+      : left === 1 ? 'Resta 1 caractere.' : `Restam ${number.format(left)} caracteres.`;
+  };
+  message.addEventListener('input', updateCount);
+  updateCount();
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     status.textContent = '';
@@ -61,9 +79,6 @@ export function setupContactForm(): void {
       status.textContent = 'Revise os campos marcados.';
       return;
     }
-    const trap = form.elements.namedItem('site') as HTMLInputElement | null;
-    if (trap?.value) { form.reset(); status.textContent = 'Mensagem enviada.'; return; }
-
     const data = Object.fromEntries(fields.map((f) => [f.name, f.el.value.trim()])) as Record<Field, string>;
     const url = buildWhatsAppUrl(data);
     // sem 'noopener' na chamada: com ele window.open sempre devolve null e não daria para saber se o navegador bloqueou

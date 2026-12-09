@@ -21,7 +21,8 @@ O site está completo com o conteúdo que o Diogo enviou. Nenhum texto foi inven
 1. **Testar num celular de verdade.** Os testes daqui rodaram com a GPU de um desktop (RTX 3060) e com celulares emulados. Abra o link num iPhone e num Android intermediário e confira três coisas:
    - a volta de 360° fica fluida;
    - o pano não pisca;
-   - a página do menu fica legível.
+   - a página do menu fica legível;
+   - a tela de carregamento não parece travada no fim (no desktop, a preparação da cena leva cerca de 1,5 s ali, para que a primeira ida a cada seção não engasgue).
 
    Se o aparelho sofrer, `?q=low` força o nível baixo. O site também baixa o nível sozinho se os quadros passarem de 42 ms.
 2. **Domínio próprio (opcional).** Por exemplo, `diogopianista.com.br`, no Registro.br (cerca de R$ 40 por ano). Depois de registrar, aponte o DNS para o GitHub Pages e me avise. Eu troco:
@@ -33,7 +34,7 @@ O site está completo com o conteúdo que o Diogo enviou. Nenhum texto foi inven
 3. **Receber o formulário também por e-mail (opcional).** Hoje o formulário monta a mensagem e abre o WhatsApp do Diogo, sem servidor e sem chave no código. Como ele não usa e-mail, deixei assim. Se mudar de ideia:
    - crie uma conta no Formspree (o plano gratuito tem 50 envios por mês);
    - me passe o endereço do formulário;
-   - eu ligo o envio em `src/ui/contact-form.ts`.
+   - eu ligo o envio em `src/ui/contact-form.ts`, junto com um campo-isca contra robôs. No caminho atual esse campo não protegia nada, porque a mensagem sai do aparelho de quem escreve, e por isso foi retirado.
 4. **Google (opcional, faz diferença para "aulas de piano Criciúma").**
    - Cadastre o site no Google Search Console e envie o `sitemap.xml`.
    - Crie o Perfil da Empresa no Google para o Diogo, com o link do site e o WhatsApp.
