@@ -1,0 +1,207 @@
+{
+  "_doc": "Poses de câmera por estado. Cada pose tem 'landscape' e 'portrait' (escolhida pelo aspecto da tela). position/target em metros, fov vertical em graus, shift desloca o enquadramento na horizontal (-1 a 1, fração da metade da tela) para abrir espaço ao painel. Gere/ajuste com ?debug=calib (Sobre) ou ?debug=cam (demais).",
+  "reveal": {
+    "center": [
+      0,
+      0.52,
+      0
+    ],
+    "radius": 5.6,
+    "height": 1.86,
+    "startYaw": -38,
+    "fov": 30,
+    "portraitRadius": 8.2,
+    "portraitFov": 40
+  },
+  "intro": {
+    "landscape": {
+      "position": [
+        -4.556,
+        1.55,
+        5.831
+      ],
+      "target": [
+        0,
+        -0.3,
+        0
+      ],
+      "fov": 27,
+      "shift": 0
+    },
+    "portrait": {
+      "position": [
+        -6.772,
+        2.4,
+        8.668
+      ],
+      "target": [
+        0,
+        -0.5,
+        0
+      ],
+      "fov": 40,
+      "shift": 0
+    }
+  },
+  "menu": {
+    "landscape": {
+      "position": [
+        0,
+        1.36,
+        2.05
+      ],
+      "target": [
+        0,
+        1.075,
+        1.355
+      ],
+      "fov": 34,
+      "shift": 0
+    },
+    "portrait": {
+      "position": [
+        0.105,
+        1.34,
+        2.16
+      ],
+      "target": [
+        0.105,
+        1.06,
+        1.36
+      ],
+      "fov": 44,
+      "shift": 0
+    }
+  },
+  "sobre": {
+    "landscape": {
+      "position": [
+        2.25,
+        1.22,
+        3.45
+      ],
+      "target": [
+        -0.05,
+        0.92,
+        1.75
+      ],
+      "fov": 34,
+      "shift": -0.32
+    },
+    "portrait": {
+      "position": [
+        2.55,
+        1.55,
+        4.05
+      ],
+      "target": [
+        -0.1,
+        0.62,
+        1.7
+      ],
+      "fov": 46,
+      "shift": 0
+    }
+  },
+  "aulas": {
+    "landscape": {
+      "position": [
+        1.05,
+        1.02,
+        2.12
+      ],
+      "target": [
+        -0.18,
+        0.74,
+        1.42
+      ],
+      "fov": 34,
+      "shift": -0.32
+    },
+    "portrait": {
+      "position": [
+        1.25,
+        1.25,
+        2.45
+      ],
+      "target": [
+        -0.1,
+        0.55,
+        1.4
+      ],
+      "fov": 46,
+      "shift": 0
+    }
+  },
+  "eventos": {
+    "landscape": {
+      "position": [
+        2.45,
+        2.25,
+        -0.35
+      ],
+      "target": [
+        -0.15,
+        0.9,
+        -0.25
+      ],
+      "fov": 36,
+      "shift": -0.3
+    },
+    "portrait": {
+      "position": [
+        2.6,
+        2.9,
+        0.4
+      ],
+      "target": [
+        -0.1,
+        0.55,
+        -0.2
+      ],
+      "fov": 50,
+      "shift": 0
+    }
+  },
+  "contato": {
+    "landscape": {
+      "position": [
+        -3.3,
+        1.55,
+        5.6
+      ],
+      "target": [
+        0.55,
+        0.62,
+        0.1
+      ],
+      "fov": 30,
+      "shift": -0.34
+    },
+    "portrait": {
+      "position": [
+        -4.4,
+        2.6,
+        8.4
+      ],
+      "target": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "fov": 42,
+      "shift": 0
+    }
+  },
+  "materialization": {
+    "_doc": "Plano onde o Diogo se materializa (Sobre): sentado no banco, de frente para a câmera da pose 'sobre'. center/height em metros (a foto vai do quadril ao topo da cabeça); yaw é um ajuste fino em graus somado à orientação para a câmera.",
+    "center": [
+      -0.08,
+      1.0,
+      2.06
+    ],
+    "height": 0.92,
+    "yaw": 0,
+    "depthJitter": 0.05
+  }
+}

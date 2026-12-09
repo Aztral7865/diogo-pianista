@@ -72,6 +72,12 @@ BRAND = {'palmgren_text', 'palmgrenplatetext'}
 bm = bmesh.new(); bm.from_mesh(me)
 lay = bm.verts.layers.int.get('bone')
 brand_idx = {i for i, n in enumerate(mat_names) if n in BRAND}
+# guarda onde ficava a marca na tampa do teclado: ali entra a placa com o nome do Diogo
+logo = [f for f in bm.faces if mat_names[f.material_index] == 'palmgren_text']
+logo_pts = [v.co.copy() for f in logo for v in f.verts]
+logo_normal = sum((f.normal * f.calc_area() for f in logo), Vector()).normalized()
+logo_min = Vector((min(p.x for p in logo_pts), min(p.y for p in logo_pts), min(p.z for p in logo_pts)))
+logo_max = Vector((max(p.x for p in logo_pts), max(p.y for p in logo_pts), max(p.z for p in logo_pts)))
 kill = [f for f in bm.faces if f.material_index in brand_idx or all(v[lay] < 0 for v in f.verts)]
 bmesh.ops.delete(bm, geom=kill, context='FACES')
 bm.to_mesh(me); bm.free()
@@ -228,6 +234,12 @@ for p, ob in objs.items():
                           'bbox_gltf_max': to_gl(Vector((mx.x, mn.y, mx.z))),
                           'materials': [m.name for m in ob.data.materials if m]}
 report['total_tris'] = sum(v['tris'] for v in report['parts'].values())
+lc = (logo_min + logo_max) / 2 - center
+report['nameplate'] = {
+    'center_gltf': to_gl(lc),
+    'normal_gltf': [round(logo_normal.x, 4), round(logo_normal.z, 4), round(-logo_normal.y, 4)],
+    'size_m': [round(logo_max.x - logo_min.x, 4), round(max(logo_max.y - logo_min.y, logo_max.z - logo_min.z), 4)],
+}
 
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True,
                           export_attributes=True, export_animations=False, export_skins=False,

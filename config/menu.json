@@ -1,0 +1,72 @@
+{
+  "_doc": "Partitura do menu. Medidas em milímetros sobre uma página A4 (210 x 297), origem no canto superior esquerdo. As regiões clicáveis saem destas caixas.",
+  "page": {
+    "width": 210,
+    "height": 297,
+    "pxPerMm": 6
+  },
+  "entries": [
+    {
+      "id": "sobre",
+      "numeral": "I.",
+      "title": "Prelúdio",
+      "label": "Sobre mim",
+      "incipit": "score/incipit-preludio.svg",
+      "caption": "Chopin, Prelúdio op. 28 nº 7",
+      "box": [
+        16,
+        32,
+        178,
+        44
+      ]
+    },
+    {
+      "id": "aulas",
+      "numeral": "II.",
+      "title": "Estudos",
+      "label": "Aulas de piano e teoria",
+      "incipit": "score/incipit-estudo.svg",
+      "caption": "Chopin, Estudo op. 10 nº 1",
+      "box": [
+        16,
+        80,
+        178,
+        66
+      ]
+    },
+    {
+      "id": "eventos",
+      "numeral": "III.",
+      "title": "Noturno",
+      "label": "Casamentos e eventos",
+      "incipit": "score/incipit-noturno.svg",
+      "caption": "Chopin, Noturno op. 9 nº 2",
+      "box": [
+        16,
+        150,
+        178,
+        58
+      ]
+    },
+    {
+      "id": "contato",
+      "numeral": "IV.",
+      "title": "Coda",
+      "label": "Contato",
+      "incipit": "score/incipit-coda.svg",
+      "caption": "Chopin, Noturno op. 9 nº 2, final",
+      "box": [
+        16,
+        212,
+        178,
+        57
+      ]
+    }
+  ],
+  "layout": {
+    "textColumn": 72,
+    "incipitX": 76,
+    "incipitWidth": 100,
+    "padding": 5
+  }
+}

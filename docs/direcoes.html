@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Três direções visuais · Diogo Pianista</title>
+<style>
+  @font-face { font-family: "Bodoni Moda"; src: url("../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: "Bodoni Moda"; font-style: italic; src: url("../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: "Jost"; src: url("../node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #1a1816; font-family: Jost, sans-serif; color: #222; padding: 40px; }
+  h1 { font: 500 13px/1 Jost; letter-spacing: .24em; text-transform: uppercase; color: #9a9083; margin-bottom: 28px; }
+  .boards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .board { padding: 34px 30px 30px; min-height: 860px; display: flex; flex-direction: column; gap: 22px; }
+  .tag { font: 500 11px/1 Jost; letter-spacing: .22em; text-transform: uppercase; }
+  .name { font-size: 46px; line-height: 1; }
+  .sw { display: flex; gap: 0; height: 54px; }
+  .sw span { flex: 1; display: flex; align-items: flex-end; padding: 6px; font: 500 10px/1 Jost; letter-spacing: .08em; }
+  .photo { height: 250px; background-size: cover; background-position: 50% 35%; }
+  .spec { display: flex; flex-direction: column; gap: 10px; }
+  .why { font: 400 14px/1.55 Jost; }
+  /* A — Noturno */
+  .a { background: #0f0d0b; color: #ece4d3; }
+  .a .tag { color: #b79a62; }
+  .a .name { font-family: "Bodoni Moda"; font-variation-settings: "opsz" 96; font-weight: 500; }
+  .a .rule { height: 1px; background: #b79a62; opacity: .7; width: 64px; }
+  .a .photo { background-image: url("../public/img/diogo-estudio-1024.jpg"); }
+  .a .sc { font: 500 12px/1 Jost; letter-spacing: .26em; text-transform: uppercase; color: #9a9083; }
+  .a .num { font-family: "Bodoni Moda"; font-style: italic; color: #b79a62; font-size: 22px; }
+  .a .why { color: #b5ab9c; }
+  /* B — Primeira edição */
+  .b { background: #0f0d0b; }
+  .b .paper { background: #ece4d3; color: #2a1f16; padding: 30px 26px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
+  .b .tag { color: #7a5a35; }
+  .b .name { font-family: "Bodoni Moda"; font-style: italic; font-weight: 500; text-align: center; }
+  .b .dbl { border-top: 3px solid #2a1f16; border-bottom: 1px solid #2a1f16; height: 7px; }
+  .b .photo { background-image: url("../public/img/diogo-orquestra-1024.jpg"); filter: sepia(.55) contrast(1.05); }
+  .b .why { color: #4a3b2d; }
+  /* C — Câmara */
+  .c { background: #2b1d1a; color: #efe0cc; }
+  .c .tag { color: #c9a27e; }
+  .c .name { font-family: "Palatino Linotype", Palatino, serif; font-weight: 400; }
+  .c .photo { background-image: url("../public/img/diogo-casamento-640.jpg"); filter: saturate(.8) sepia(.2); background-position: 50% 30%; }
+  .c .why { color: #d8c4ad; }
+  .c .chip { align-self: flex-start; border: 1px solid #8c3b38; color: #efe0cc; padding: 10px 16px; border-radius: 999px; font: 500 13px/1 Jost; }
+</style>
+</head>
+<body>
+<h1>Diogo Pianista · três direções para a mesma sala de concerto</h1>
+<div class="boards">
+  <section class="board a">
+    <p class="tag">A · Noturno · escolhida</p>
+    <p class="name">Diogo Pianista</p>
+    <div class="rule"></div>
+    <div class="sw"><span style="background:#0f0d0b;color:#9a9083;border:1px solid #2a2622">0F0D0B</span><span style="background:#1c1916;color:#9a9083">1C1916</span><span style="background:#ece4d3;color:#0f0d0b">ECE4D3</span><span style="background:#9a9083;color:#0f0d0b">9A9083</span><span style="background:#b79a62;color:#0f0d0b">B79A62</span></div>
+    <div class="photo"></div>
+    <div class="spec"><span class="num">II.</span><span class="sc">Estudos · aulas de piano e teoria</span></div>
+    <p class="why">O programa impresso de um recital noturno. Didone das primeiras edições de Chopin, versaletes, numeração romana e filetes de latão. Painéis escuros e opacos: a única luz clara é a partitura dentro da cena.</p>
+  </section>
+  <section class="board b">
+    <div class="paper">
+      <p class="tag">B · Primeira edição</p>
+      <div class="dbl"></div>
+      <p class="name">Diogo Pianista</p>
+      <div class="dbl"></div>
+      <div class="sw"><span style="background:#ece4d3;color:#2a1f16;border:1px solid #cdbfa5">ECE4D3</span><span style="background:#2a1f16;color:#ece4d3">2A1F16</span><span style="background:#7a5a35;color:#ece4d3">7A5A35</span><span style="background:#0f0d0b;color:#ece4d3">0F0D0B</span></div>
+      <div class="photo"></div>
+      <p class="why">A interface inteira vira papel de partitura, com tinta sépia e filetes duplos de frontispício. Ótima para ler, mas cada painel claro disputa o olhar com o piano.</p>
+    </div>
+  </section>
+  <section class="board c">
+    <p class="tag">C · Câmara</p>
+    <p class="name">Diogo Pianista</p>
+    <div class="sw"><span style="background:#2b1d1a;color:#c9a27e;border:1px solid #4a332d">2B1D1A</span><span style="background:#8c3b38;color:#efe0cc">8C3B38</span><span style="background:#c9a27e;color:#2b1d1a">C9A27E</span><span style="background:#efe0cc;color:#2b1d1a">EFE0CC</span></div>
+    <div class="photo"></div>
+    <span class="chip">Vamos conversar</span>
+    <p class="why">Intimista: feltro vinho, nogueira e um serif humanista macio (aqui, Palatino como referência). Acolhe, mas perde o palco e o alto padrão que vendem casamentos.</p>
+  </section>
+</div>
+</body>
+</html>

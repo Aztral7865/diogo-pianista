@@ -1,0 +1,19 @@
+{
+  "_doc": "Ajustes da cena. Intensidades em unidades físicas do three.js (candela para spots).",
+  "exposure": 1.0,
+  "fog": { "color": "#0b0908", "density": 0.085 },
+  "keyLight": { "position": [-2.6, 5.4, 3.2], "target": [0.1, 0.6, 0.3], "intensity": 120, "angle": 26, "penumbra": 0.75, "color": "#ffe3c4" },
+  "rimLight": { "position": [2.8, 3.2, -4.2], "target": [0, 0.8, -0.4], "intensity": 55, "angle": 32, "penumbra": 0.9, "color": "#b9c4d6" },
+  "fill": { "intensity": 0.06, "sky": "#2a2420", "ground": "#050404" },
+  "pointerLight": { "radius": 0.9, "follow": 0.18 },
+  "musicStandAngle": 70,
+  "lidOpenAngle": 34,
+  "keyDipRadians": 0.048,
+  "nameplate": { "center": [0.0005, 0.7695, 1.4], "size": [0.21, 0.03], "normal": [0, 0.94, 0.34], "text": "Diogo" },
+  "score": { "pageWidth": 0.21, "pageHeight": 0.297, "gutter": 0.006, "bow": 0.006, "standOffset": 0.004 },
+  "quality": {
+    "high": { "dprMax": 2, "shadowMapSize": 2048, "post": true, "bloom": true, "interior": true, "particles": 52000, "pageTexScale": 1 },
+    "medium": { "dprMax": 1.5, "shadowMapSize": 1024, "post": true, "bloom": false, "interior": true, "particles": 30000, "pageTexScale": 0.8 },
+    "low": { "dprMax": 1, "shadowMapSize": 0, "post": false, "bloom": false, "interior": false, "particles": 14000, "pageTexScale": 0.6 }
+  }
+}

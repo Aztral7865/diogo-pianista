@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR" class="is-booting">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Diogo Pianista · Aulas de piano e música para casamentos em Criciúma (SC)</title>
+  <meta name="description" content="Diogo, pianista e professor de música em Criciúma (SC). Aulas de piano e de teoria musical, e piano para casamentos e eventos em Criciúma, Içara, Nova Veneza, Siderópolis, Morro da Fumaça e região.">
+  <meta name="theme-color" content="#0f0d0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aztral7865.github.io/diogo-pianista/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Diogo Pianista">
+  <meta property="og:title" content="Diogo Pianista · Piano em Criciúma (SC)">
+  <meta property="og:description" content="Aulas de piano e de teoria musical, e piano para casamentos e eventos em Criciúma e região.">
+  <meta property="og:url" content="https://aztral7865.github.io/diogo-pianista/">
+  <meta property="og:image" content="https://aztral7865.github.io/diogo-pianista/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Piano de cauda preto sob um foco de luz, com o nome Diogo Pianista.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="/models/piano.glb" as="fetch" type="model/gltf-binary" crossorigin>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://aztral7865.github.io/diogo-pianista/#diogo",
+        "name": "Diogo",
+        "alternateName": "Diogo Pianista",
+        "jobTitle": "Pianista e professor de música",
+        "url": "https://aztral7865.github.io/diogo-pianista/",
+        "image": "https://aztral7865.github.io/diogo-pianista/img/diogo-estudio-1024.jpg",
+        "telephone": "+55-48-99218-3310",
+        "sameAs": ["https://www.instagram.com/diogopiano__/"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Criciúma", "addressRegion": "SC", "addressCountry": "BR" },
+        "knowsAbout": ["Piano", "Teoria musical", "Música para casamentos"],
+        "memberOf": [
+          { "@type": "MusicGroup", "name": "Orquestra Harmonia Celeste de Criciúma" },
+          { "@type": "MusicGroup", "name": "Coral AD Criciúma" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Como funcionam as aulas de piano?", "acceptedAnswer": { "@type": "Answer", "text": "As aulas são personalizadas para seu nível e interesse, desde iniciantes até avançados, focando no que você mais gosta de tocar." } },
+          { "@type": "Question", "name": "Preciso ter um piano em casa para começar?", "acceptedAnswer": { "@type": "Answer", "text": "O ideal é ter pelo menos um teclado sensitivo para praticar. Posso te ajudar com indicações de compra antes da primeira aula!" } },
+          { "@type": "Question", "name": "Como funciona o cancelamento de aulas?", "acceptedAnswer": { "@type": "Answer", "text": "Pedimos aviso com 24h de antecedência para remarcação sem custo. Prezamos pela organização da agenda de todos os alunos." } },
+          { "@type": "Question", "name": "Você toca em quais tipos de eventos?", "acceptedAnswer": { "@type": "Answer", "text": "Principalmente em cerimônias de casamento e eventos corporativos, trazendo um repertório sofisticado e emocionante." } },
+          { "@type": "Question", "name": "É possível solicitar músicas específicas?", "acceptedAnswer": { "@type": "Answer", "text": "Com certeza! Montamos o repertório juntos para ser a trilha sonora perfeita para o seu momento." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    // Antes do primeiro desenho: decide entre a experiência 3D e a página estática.
+    (function () {
+      var c = document.createElement('canvas');
+      var gl = null;
+      try { gl = c.getContext('webgl2'); } catch (e) { gl = null; }
+      var q = new URLSearchParams(location.search);
+      if (!gl || q.has('estatico')) document.documentElement.classList.add('is-static');
+      else document.documentElement.classList.add('is-3d');
+    })();
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <canvas id="palco" aria-hidden="true"></canvas>
+  <div class="stage-veil" aria-hidden="true"></div>
+
+  <div id="carregando" class="loader" role="progressbar" aria-label="Carregando o piano" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <p class="loader__name">Diogo</p>
+    <div class="loader__track"><span class="loader__bar"></span></div>
+    <p class="loader__pct"><span data-pct>0</span>%</p>
+  </div>
+
+  <header class="masthead">
+    <a class="wordmark" href="#partitura" data-nav="menu">Diogo <em>Pianista</em></a>
+    <a class="masthead__cta" href="https://wa.me/5548992183310?text=Ol%C3%A1%2C%20Diogo!%20Vim%20pelo%20site." target="_blank" rel="noopener" data-cta>
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </header>
+
+  <section id="abertura" class="intro" aria-labelledby="abertura-titulo">
+    <h1 id="abertura-titulo" class="intro__title">Diogo Pianista</h1>
+    <p class="intro__role">Aulas de piano e teoria · Casamentos e eventos · Criciúma (SC)</p>
+    <figure class="intro__quote">
+      <blockquote><p>“Põe tua alma nisso, toque da maneira que sentes a música.”</p></blockquote>
+      <figcaption>Frédéric Chopin</figcaption>
+    </figure>
+    <button type="button" class="btn btn--primary intro__go" data-action="reveal">Ver o site</button>
+  </section>
+
+  <button type="button" class="skip-reveal" data-action="skip-reveal" hidden>Pular</button>
+
+  <nav id="partitura" class="score-nav" aria-label="Movimentos do site">
+    <p class="score-nav__hint" aria-hidden="true"><span data-hint-focus>Escolha um movimento na partitura</span></p>
+    <ol class="score-nav__list">
+      <li><a href="#sobre" data-nav="sobre"><span class="num">I.</span> Prelúdio, sobre mim</a></li>
+      <li><a href="#aulas" data-nav="aulas"><span class="num">II.</span> Estudos, aulas de piano e teoria</a></li>
+      <li><a href="#eventos" data-nav="eventos"><span class="num">III.</span> Noturno, casamentos e eventos</a></li>
+      <li><a href="#contato" data-nav="contato"><span class="num">IV.</span> Coda, contato</a></li>
+    </ol>
+  </nav>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="static-hero" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset="/img/diogo-estudio-640.avif 640w, /img/diogo-estudio-1024.avif 1024w, /img/diogo-estudio-1600.avif 1600w" sizes="100vw">
+        <source type="image/webp" srcset="/img/diogo-estudio-640.webp 640w, /img/diogo-estudio-1024.webp 1024w, /img/diogo-estudio-1600.webp 1600w" sizes="100vw">
+        <img src="/img/diogo-estudio-1024.jpg" alt="" width="1600" height="900" fetchpriority="high">
+      </picture>
+    </section>
+
+    <article id="sobre" class="panel" data-section="sobre" aria-labelledby="sobre-titulo">
+      <div class="panel__scroll">
+        <h2 id="sobre-titulo" class="panel__title"><span class="num">I.</span> Prelúdio <span class="panel__sub">Sobre mim</span></h2>
+        <div class="prose">
+          <p class="lede">Tenho 23 anos e a música é a minha vida, em suas diversas formas.</p>
+          <p>Sou formado em Música. Como pianista, toco na Orquestra Harmonia Celeste de Criciúma (SC) desde os 14 anos e também no Coral AD Criciúma.</p>
+          <p>Hoje leciono música no Colégio Michel e continuo tocando em casamentos e eventos, onde tenho a oportunidade de tecer melodias. A paixão por compartilhar conhecimento me acompanha desde cedo: sou professor de música desde os 13 anos.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Desde os 13</dt><dd>Professor de música</dd></div>
+          <div><dt>Desde os 14</dt><dd>Pianista da Orquestra Harmonia Celeste de Criciúma</dd></div>
+          <div><dt>Formação</dt><dd>Formado em Música</dd></div>
+          <div><dt>Hoje</dt><dd>Professor no Colégio Michel e pianista em casamentos e eventos</dd></div>
+        </dl>
+        <figure class="plate">
+          <picture>
+            <source type="image/avif" srcset="/img/diogo-orquestra-640.avif 640w, /img/diogo-orquestra-1024.avif 1024w" sizes="(min-width: 900px) 440px, 100vw">
+            <source type="image/webp" srcset="/img/diogo-orquestra-640.webp 640w, /img/diogo-orquestra-1024.webp 1024w" sizes="(min-width: 900px) 440px, 100vw">
+            <img src="/img/diogo-orquestra-640.jpg" alt="Diogo, de terno escuro, de pé diante de uma orquestra, com a partitura aberta à frente." width="640" height="480" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="panel__actions">
+          <a class="btn btn--primary" href="https://wa.me/5548992183310?text=Ol%C3%A1%2C%20Diogo!%20Vim%20pelo%20site%20e%20quero%20conversar%20com%20voc%C3%AA." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+          <button type="button" class="btn btn--quiet" data-nav="menu">Voltar à partitura</button>
+        </div>
+      </div>
+    </article>
+
+    <article id="aulas" class="panel" data-section="aulas" aria-labelledby="aulas-titulo">
+      <div class="panel__scroll">
+        <h2 id="aulas-titulo" class="panel__title"><span class="num">II.</span> Estudos <span class="panel__sub">Aulas de piano e teoria musical</span></h2>
+        <p class="lede">Aulas para iniciantes e avançados, em Criciúma (SC).</p>
+        <section class="service" aria-labelledby="aulas-piano">
+          <h3 id="aulas-piano">Aulas de instrumento, com foco em piano</h3>
+          <p>Aprenda a tocar do seu jeito! As aulas de instrumento são estruturadas para atender às suas necessidades e paixões musicais. Seja qual for seu nível ou estilo preferido, você receberá orientação especializada e um plano de aprendizado eficaz para alcançar seus objetivos musicais, desenvolvendo técnica, musicalidade e confiança ao tocar.</p>
+        </section>
+        <section class="service" aria-labelledby="aulas-teoria">
+          <h3 id="aulas-teoria">Teoria musical completa</h3>
+          <p>Vá além das notas! A teoria musical fornece as ferramentas práticas para você entender como a música funciona. Compreenda a construção de acordes, as progressões harmônicas, a relação entre melodia e harmonia, e como aplicar esse conhecimento ao seu instrumento, seja ele o piano ou qualquer outro.</p>
+          <p>Essas aulas são ideais para quem deseja improvisar com mais confiança, analisar peças musicais e desenvolver uma musicalidade mais completa.</p>
+        </section>
+        <figure class="plate">
+          <picture>
+            <source type="image/avif" srcset="/img/maos-teclado-640.avif 640w, /img/maos-teclado-1024.avif 1024w" sizes="(min-width: 900px) 440px, 100vw">
+            <source type="image/webp" srcset="/img/maos-teclado-640.webp 640w, /img/maos-teclado-1024.webp 1024w" sizes="(min-width: 900px) 440px, 100vw">
+            <img src="/img/maos-teclado-640.jpg" alt="Mãos sobre o teclado durante uma aula, vistas por cima do ombro." width="640" height="725" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <h3 class="faq__title">Perguntas sobre as aulas</h3>
+        <div class="faq">
+          <details><summary>Como funcionam as aulas de piano?</summary><p>As aulas são personalizadas para seu nível e interesse, desde iniciantes até avançados, focando no que você mais gosta de tocar.</p></details>
+          <details><summary>Preciso ter um piano em casa para começar?</summary><p>O ideal é ter pelo menos um teclado sensitivo para praticar. Posso te ajudar com indicações de compra antes da primeira aula!</p></details>
+          <details><summary>Como funciona o cancelamento de aulas?</summary><p>Pedimos aviso com 24h de antecedência para remarcação sem custo. Prezamos pela organização da agenda de todos os alunos.</p></details>
+        </div>
+        <div class="panel__actions">
+          <a class="btn btn--primary" href="https://wa.me/5548992183310?text=Ol%C3%A1%2C%20Diogo!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20as%20aulas." target="_blank" rel="noopener">Marcar uma aula</a>
+          <button type="button" class="btn btn--quiet" data-nav="menu">Voltar à partitura</button>
+        </div>
+      </div>
+    </article>
+
+    <article id="eventos" class="panel" data-section="eventos" aria-labelledby="eventos-titulo">
+      <div class="panel__scroll">
+        <h2 id="eventos-titulo" class="panel__title"><span class="num">III.</span> Noturno <span class="panel__sub">Casamentos e eventos</span></h2>
+        <p class="lede">A música é a alma da celebração.</p>
+        <div class="prose">
+          <p>Para o seu momento especial, ofereço um serviço completo de musicalização, que abrange desde a escolha do repertório ideal para a cerimônia até a animação da recepção. Conte com a emoção do piano para tornar cada instante ainda mais significativo e especial.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Onde</dt><dd>Criciúma e região: Içara, Nova Veneza, Siderópolis, Morro da Fumaça e cidades vizinhas</dd></div>
+          <div><dt>Repertório</dt><dd>Montado junto com você, da cerimônia à recepção</dd></div>
+        </dl>
+        <div class="plates">
+          <figure class="plate">
+            <picture>
+              <source type="image/avif" srcset="/img/diogo-casamento-640.avif 640w, /img/diogo-casamento-1024.avif 1024w" sizes="(min-width: 900px) 215px, 50vw">
+              <source type="image/webp" srcset="/img/diogo-casamento-640.webp 640w, /img/diogo-casamento-1024.webp 1024w" sizes="(min-width: 900px) 215px, 50vw">
+              <img src="/img/diogo-casamento-640.jpg" alt="Diogo tocando um piano branco ao ar livre, num casamento decorado com flores." width="640" height="1138" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="plate">
+            <picture>
+              <source type="image/avif" srcset="/img/diogo-palco-640.avif 640w, /img/diogo-palco-1024.avif 1024w" sizes="(min-width: 900px) 215px, 50vw">
+              <source type="image/webp" srcset="/img/diogo-palco-640.webp 640w, /img/diogo-palco-1024.webp 1024w" sizes="(min-width: 900px) 215px, 50vw">
+              <img src="/img/diogo-palco-640.jpg" alt="Diogo ao piano de cauda preto, num palco com luz de evento." width="640" height="425" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <h3 class="faq__title">Perguntas sobre eventos</h3>
+        <div class="faq">
+          <details><summary>Você toca em quais tipos de eventos?</summary><p>Principalmente em cerimônias de casamento e eventos corporativos, trazendo um repertório sofisticado e emocionante.</p></details>
+          <details><summary>É possível solicitar músicas específicas?</summary><p>Com certeza! Montamos o repertório juntos para ser a trilha sonora perfeita para o seu momento.</p></details>
+        </div>
+        <div class="panel__actions">
+          <a class="btn btn--primary" href="https://wa.me/5548992183310?text=Ol%C3%A1%2C%20Diogo!%20Vim%20pelo%20site%20e%20quero%20consultar%20uma%20data%20para%20o%20meu%20evento." target="_blank" rel="noopener">Consultar uma data</a>
+          <button type="button" class="btn btn--quiet" data-nav="menu">Voltar à partitura</button>
+        </div>
+      </div>
+    </article>
+
+    <article id="contato" class="panel" data-section="contato" aria-labelledby="contato-titulo">
+      <div class="panel__scroll">
+        <h2 id="contato-titulo" class="panel__title"><span class="num">IV.</span> Coda <span class="panel__sub">Contato</span></h2>
+        <p class="lede">Conte o que você procura: uma aula, a música do seu casamento ou de um evento.</p>
+        <ul class="channels">
+          <li><a href="https://wa.me/5548992183310" target="_blank" rel="noopener"><span class="channels__label">WhatsApp</span><span class="channels__value">(48) 99218-3310</span></a></li>
+          <li><a href="https://www.instagram.com/diogopiano__/" target="_blank" rel="noopener"><span class="channels__label">Instagram</span><span class="channels__value">@diogopiano__</span></a></li>
+          <li><span class="channels__label">Onde</span><span class="channels__value">Criciúma (SC) e região</span></li>
+        </ul>
+
+        <form class="form" id="form-contato" novalidate>
+          <h3 class="form__title">Escreva sua mensagem</h3>
+          <p class="form__note" id="form-nota">Ao enviar, o WhatsApp abre com a sua mensagem pronta para o Diogo.</p>
+          <div class="field">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="f-nome-erro">
+            <p class="field__error" id="f-nome-erro" data-error-for="nome"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail <span class="field__opt">(opcional)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="f-email-erro">
+            <p class="field__error" id="f-email-erro" data-error-for="email"></p>
+          </div>
+          <div class="field">
+            <label for="f-assunto">Assunto</label>
+            <select id="f-assunto" name="assunto" required aria-describedby="f-assunto-erro">
+              <option value="">Escolha um assunto</option>
+              <option>Aulas de piano</option>
+              <option>Teoria musical</option>
+              <option>Casamento</option>
+              <option>Evento corporativo</option>
+              <option>Outro assunto</option>
+            </select>
+            <p class="field__error" id="f-assunto-erro" data-error-for="assunto"></p>
+          </div>
+          <div class="field">
+            <label for="f-mensagem">Mensagem</label>
+            <textarea id="f-mensagem" name="mensagem" rows="4" required maxlength="1200" aria-describedby="f-mensagem-erro"></textarea>
+            <p class="field__error" id="f-mensagem-erro" data-error-for="mensagem"></p>
+          </div>
+          <div class="field field--trap" aria-hidden="true">
+            <label for="f-site">Deixe este campo em branco</label>
+            <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary">Enviar pelo WhatsApp</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="panel__actions">
+          <button type="button" class="btn btn--quiet" data-nav="menu">Voltar à partitura</button>
+        </div>
+
+        <footer class="colophon">
+          <p>© 2026 Diogo Pianista. Fotos do acervo do Diogo.</p>
+          <p>Piano 3D baseado em “grand piano”, de local.yany (Sketchfab), licença CC BY 4.0, adaptado. Trechos de Chopin gravados a partir do Mutopia Project (domínio público; Noturno op. 9 nº 2 por Renato Biolcati Rinaldi, CC BY-SA 3.0).</p>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <div class="sr-only" role="status" aria-live="polite" data-announcer></div>
+
+  <noscript>
+    <style>.loader, .intro__go, .score-nav, .skip-reveal { display: none !important; }</style>
+  </noscript>
+</body>
+</html>

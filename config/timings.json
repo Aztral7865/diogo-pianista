@@ -1,0 +1,18 @@
+{
+  "_doc": "Tempos em segundos. A câmera lidera; os painéis entram só depois que ela assenta.",
+  "loaderMinVisible": 0.9,
+  "introBreathAmplitude": 0.035,
+  "introBreathPeriod": 7.5,
+  "clothRemove": 2.4,
+  "orbitRampIn": 0.9,
+  "orbitDegreesPerSecond": 50,
+  "approach": 2.8,
+  "sectionMove": 2.1,
+  "menuReturn": 1.9,
+  "panelDelayAfterCamera": 0.05,
+  "lidOpen": 2.2,
+  "keyPress": 0.12,
+  "keyRelease": 0.28,
+  "materialize": 3.2,
+  "reducedMotionFade": 0.45
+}
