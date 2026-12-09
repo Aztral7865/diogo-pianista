@@ -1,0 +1,27 @@
+# Dependências e builds
+node_modules/
+dist/
+*.local
+.vite/
+
+# Ferramentas locais (skills, hooks e subagentes ficam só nesta máquina)
+.claude/
+.playwright-mcp/
+.taste-skill/
+test-results/
+playwright-report/
+
+# Briefing de trabalho (documento interno, fica só na máquina)
+PROMPT_v2_Diogo_Pianista.md
+
+# Fontes brutas pesadas (baixadas por tools/fetch-assets.mjs; licenças em CREDITOS.md)
+assets-src/models/**
+!assets-src/models/README.md
+assets-src/cache/
+
+# Sistema
+Thumbs.db
+.DS_Store
+
+# fotos originais do cliente: ficam só na máquina local (o site usa as versões otimizadas em public/)
+assets-src/fotos/
