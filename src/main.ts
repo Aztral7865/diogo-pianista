@@ -16,6 +16,14 @@ function fallBackToStatic(reason: unknown): void {
 
 setupContactForm();
 
+// Última forma de interação, para o CSS mostrar o anel de foco dos títulos só a quem veio pelo teclado
+// (o :focus-visible do navegador acende também depois de um clique na tela 3D). Começa como ponteiro:
+// um link direto que abre uma seção na carga não deve acender o anel.
+const setModality = (m: 'pointer' | 'keyboard'): void => { if (root.dataset.modality !== m) root.dataset.modality = m; };
+setModality('pointer');
+window.addEventListener('pointerdown', () => setModality('pointer'), { capture: true, passive: true });
+window.addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) setModality('keyboard'); }, { capture: true });
+
 // Dados de pior caso para testar a interface (?dados=pior). Só em desenvolvimento: some do build.
 if (import.meta.env.DEV && params.has('dados')) {
   void import('./debug/pior-caso').then(({ startWorstCase }) => startWorstCase(params.get('dados')));

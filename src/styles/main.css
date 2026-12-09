@@ -74,8 +74,11 @@ input, textarea { caret-color: var(--c-brass-hi); }
   font-family: var(--f-ui); font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; line-height: 1.2;
 }
 
-/* O anel de foco segue :focus-visible (como a folha do próprio navegador): aparece para quem navega
-   pelo teclado, inclusive nos títulos que recebem o foco por script, e não aparece no clique ou no toque. */
+/* Alvos de foco por script (o título do painel aberto, o main do "Pular para o conteúdo") não são controles.
+   No título, o anel aparece quando a seção foi aberta pelo teclado, para mostrar de onde o Tab continua;
+   aberta com mouse ou toque, não (main.ts marca a última forma de interação em data-modality).
+   O main nunca leva anel: ele é a página inteira. */
+html[data-modality='pointer'] [tabindex='-1']:focus, main:focus { outline: none; }
 
 /* ---------- Buttons ---------- */
 .btn {

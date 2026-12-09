@@ -56,6 +56,7 @@ test.describe('experiência 3D', () => {
       await waitForState(page, s.id, 30_000);
       const heading = page.locator(`#${s.id}-titulo`);
       await expect(heading).toBeFocused();
+      await expect(heading).toHaveCSS('outline-style', 'solid'); // pelo teclado, o anel mostra onde está o foco
       await expect(heading).toBeInViewport();
       await expect(page.locator('[data-announcer]')).toContainText(s.title);
       expect(hash(page)).toBe(`#${s.id}`);
@@ -187,6 +188,8 @@ test.describe('celular', () => {
     expect(box!.width).toBeGreaterThanOrEqual(389);
     expect(box!.y).toBeGreaterThan(844 * 0.3);
     await expect(page.locator('#aulas-titulo')).toBeInViewport();
+    await expect(page.locator('#aulas-titulo')).toBeFocused();
+    await expect(page.locator('#aulas-titulo')).toHaveCSS('outline-style', 'none'); // pelo toque, sem anel
     expect(problems).toEqual([]);
   });
 });
